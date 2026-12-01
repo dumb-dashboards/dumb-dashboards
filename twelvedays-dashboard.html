@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE TWELVE DAYS OF INFLATION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Lobster&display=swap" rel="stylesheet">
+<style>
+  :root{ --pine:#174a35; --pine2:#1f6b4a; --red:#c8202f; --gold:#e0a826; --paper:#fffdf7; --ink:#2a2118; --dim:#7b6e5e; --line:#d9cfba; }
+  *{ box-sizing:border-box; }
+  html{ background:var(--pine); }
+  html,body{ margin:0; padding:0; }
+  body{ min-height:100vh; color:var(--ink); font-family:'Courier Prime',monospace; padding-bottom:48px; -webkit-font-smoothing:antialiased;
+    background-color:var(--pine);
+    background-image:radial-gradient(rgba(255,255,255,.10) 2px, transparent 2.5px), radial-gradient(rgba(255,255,255,.06) 1.5px, transparent 2px);
+    background-size:46px 46px, 28px 28px; background-position:0 0, 14px 20px; }
+  .disp{ font-family:'Lobster',cursive; font-weight:400; }
+
+  .masthead{ max-width:720px; margin:0 auto; padding:20px 16px 4px; display:flex; gap:8px; align-items:flex-start; color:#fff; }
+  .masthead .mt{ flex:1; min-width:0; }
+  .kicker{ font-weight:700; font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:#bfe3cf; }
+  .masthead h1{ font-family:'Lobster',cursive; font-weight:400; font-size:clamp(34px,10vw,56px); line-height:1.02; margin:8px 0 8px; text-shadow:0 3px 0 var(--red); }
+  .masthead .sub{ font-size:14px; line-height:1.45; color:#e6f4ec; max-width:520px; }
+  .mascot{ flex:0 0 clamp(100px,28vw,150px); margin-top:8px; animation:bob 2.8s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0) rotate(-2deg);} 50%{ transform:translateY(-6px) rotate(2deg);} }
+  @media (prefers-reduced-motion: reduce){ .mascot{ animation:none; } }
+  .garland{ max-width:720px; margin:10px auto 0; padding:0 16px; }
+  .garland div{ height:10px; border-radius:6px; background:repeating-linear-gradient(90deg,var(--red) 0 22px,#fff 22px 44px,var(--gold) 44px 66px,var(--pine2) 66px 88px); box-shadow:0 2px 0 rgba(0,0,0,.25); }
+
+  .nav{ max-width:720px; margin:14px auto; display:flex; gap:7px; padding:0 16px; flex-wrap:wrap; }
+  .tab-btn{ font-family:'Courier Prime',monospace; font-weight:700; font-size:13px; background:var(--pine2); color:#fff; border:2px solid #fff; border-radius:8px; padding:7px 12px; cursor:pointer; box-shadow:0 3px 0 rgba(0,0,0,.3); }
+  .tab-btn.active{ background:var(--red); border-color:#fff; box-shadow:0 3px 0 #7d1019; }
+  .panel{ display:none; max-width:720px; margin:0 auto; padding:0 16px; }
+  .panel.active{ display:block; }
+
+  /* receipt cards */
+  .rc{ position:relative; background:var(--paper); padding:20px 18px 22px; margin:0 0 26px; box-shadow:0 6px 14px rgba(0,0,0,.30); }
+  .rc::after{ content:""; position:absolute; left:0; right:0; bottom:-12px; height:12px; background:linear-gradient(135deg,var(--paper) 25%,transparent 25%) -8px 0/16px 12px, linear-gradient(225deg,var(--paper) 25%,transparent 25%) -8px 0/16px 12px; filter:drop-shadow(0 4px 4px rgba(0,0,0,.18)); }
+  .rc h2{ font-family:'Lobster',cursive; font-weight:400; font-size:28px; margin:0 0 4px; text-align:center; color:var(--red); }
+  .rc .center{ text-align:center; }
+  .rc p{ font-size:14px; line-height:1.5; margin:8px 0; }
+  .rule{ border:none; border-top:2px dashed var(--line); margin:12px 0; }
+  .src{ font-size:10px; color:var(--dim); text-transform:uppercase; line-height:1.5; margin-top:10px; letter-spacing:.3px; }
+  .line{ display:flex; align-items:baseline; gap:6px; font-size:13px; line-height:1.35; padding:3px 0; }
+  .line .q{ flex:0 0 34px; text-align:right; font-weight:700; }
+  .line .nm{ flex:0 1 auto; }
+  .line .dots{ flex:1; border-bottom:2px dotted var(--line); transform:translateY(-3px); min-width:8px; }
+  .line .pr{ font-weight:700; white-space:nowrap; }
+  .line .ch{ flex:0 0 58px; text-align:right; font-size:11px; font-weight:700; }
+  .up{ color:var(--red); } .flat{ color:var(--dim); } .dn{ color:var(--pine2); }
+  .tot{ display:flex; justify-content:space-between; font-weight:700; font-size:16px; padding:3px 0; }
+  .tot.big{ font-size:22px; color:var(--red); }
+  .stamp{ display:inline-block; border:3px solid var(--red); color:var(--red); border-radius:8px; padding:3px 10px; font-weight:700; font-size:13px; letter-spacing:1px; transform:rotate(-4deg); }
+  .callout{ border:2px dashed var(--red); border-radius:6px; padding:10px 12px; margin:12px 0; font-size:13px; line-height:1.5; background:#fff5ef; }
+  .seg{ display:flex; gap:6px; justify-content:center; margin:10px 0; flex-wrap:wrap; }
+  .chip{ font-family:'Courier Prime',monospace; font-weight:700; font-size:12px; background:#fff; color:var(--ink); border:2px solid var(--ink); border-radius:6px; padding:6px 10px; cursor:pointer; }
+  .chip.active{ background:var(--ink); color:#fff; }
+  .action-btn{ font-family:'Courier Prime',monospace; font-weight:700; font-size:14px; background:var(--red); color:#fff; border:2px solid var(--ink); border-radius:8px; padding:9px 16px; cursor:pointer; box-shadow:0 3px 0 var(--ink); }
+  .kpi-row{ display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+  .kpi{ flex:1; min-width:96px; border:2px solid var(--ink); border-radius:6px; padding:8px 8px 7px; background:#fff; }
+  .kpi .v{ font-weight:700; font-size:20px; line-height:1.05; color:var(--red); }
+  .kpi .l{ font-size:9.5px; text-transform:uppercase; color:var(--dim); margin-top:3px; line-height:1.3; }
+  input[type=range]{ width:100%; accent-color:var(--red); margin:6px 0; }
+  .barrow{ margin:7px 0; }
+  .barrow .top{ display:flex; justify-content:space-between; font-size:12.5px; gap:8px; }
+  .barrow .bar{ height:14px; background:#efe7d3; border:2px solid var(--ink); border-radius:3px; overflow:hidden; margin-top:3px; }
+  .barrow .bar i{ display:block; height:100%; }
+  .opt{ display:block; width:100%; text-align:left; background:#fff; color:var(--ink); border:2px solid var(--ink); border-radius:6px; padding:10px 12px; margin-bottom:8px; font-family:'Courier Prime',monospace; font-weight:700; font-size:14px; cursor:pointer; }
+  details summary{ font-size:11px; color:#cfe8da; cursor:pointer; font-weight:700; }
+  details p{ font-size:12px; color:#e6f4ec; line-height:1.6; }
+  footer{ max-width:720px; margin:12px auto 0; padding:0 16px; font-size:10px; color:#bfe3cf; text-align:center; font-weight:700; }
+  svg text{ font-family:'Courier Prime',monospace; }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="mt">
+    <div class="kicker">@dumbdashboards &middot; ep. 28</div>
+    <h1>The Twelve Days of Inflation</h1>
+    <div class="sub">What True Love's shopping list costs, and what 43 years of Christmas inflation did to it. Based on PNC's Christmas Price Index, with a Big Mac for scale.</div>
+  </div>
+  <div class="mascot" id="mascot"></div>
+</div>
+<div class="garland"><div></div></div>
+
+<div class="nav">
+  <button class="tab-btn active" data-tab="receipt">The Receipt</button>
+  <button class="tab-btn" data-tab="days">Day by Day</button>
+  <button class="tab-btn" data-tab="years">43 Years</button>
+  <button class="tab-btn" data-tab="who">Who Costs What</button>
+  <button class="tab-btn" data-tab="you">Your Christmas</button>
+  <button class="tab-btn" data-tab="bigmac">Big Mac</button>
+  <button class="tab-btn" data-tab="quiz">Quiz</button>
+</div>
+
+<!-- RECEIPT -->
+<div class="panel active" id="panel-receipt">
+  <div class="rc">
+    <h2>True Love's Gift Shop</h2>
+    <div class="center" style="font-size:12px;color:var(--dim)">2026 edition &middot; prices as published by PNC</div>
+    <div class="seg" id="modeSeg"></div>
+    <hr class="rule">
+    <div id="rlines"></div>
+    <hr class="rule">
+    <div id="rtotals"></div>
+    <div class="callout" id="rnote"></div>
+    <div class="src">Source: PNC Christmas Price Index, 2026 edition (published Dec 1, 2026). The whole-song total is ours: each gift times the number of verses it appears in. It matches PNC's figure to the cent.</div>
+  </div>
+</div>
+
+<!-- DAY BY DAY -->
+<div class="panel" id="panel-days">
+  <div class="rc">
+    <h2>Sing it, get billed</h2>
+    <div class="center" style="font-size:13px">Pick a day, or press play and let the bill run.</div>
+    <div style="display:flex;gap:8px;justify-content:center;margin:12px 0;"><button class="action-btn" id="play">PLAY</button><button class="action-btn" id="reset" style="background:#fff;color:var(--ink)">RESET</button></div>
+    <input type="range" id="dslide" min="1" max="12" value="1">
+    <div class="center disp" style="font-size:26px;color:var(--pine2)" id="dtitle"></div>
+    <div id="dgive" class="center" style="font-size:13px;line-height:1.55;margin:4px 0 8px;"></div>
+    <hr class="rule">
+    <div class="kpi-row" id="dkpi"></div>
+    <svg id="dchart" viewBox="0 0 360 220" width="100%" role="img" aria-label="Running total of the bill, day by day"></svg>
+    <div class="callout" id="dnote"></div>
+    <div class="src">Day n bill = the gifts of days 1 to n, bought once (what True Love hands over that day). Running total adds every day so far. Counts are ours, from the verses.</div>
+  </div>
+</div>
+
+<!-- 42 YEARS -->
+<div class="panel" id="panel-years">
+  <div class="rc">
+    <h2>Christmas, 1984 to 2026</h2>
+    <div class="seg" id="ymode"></div>
+    <svg id="ychart" viewBox="0 0 360 250" width="100%" role="img" aria-label="PNC Christmas Price Index by year"></svg>
+    <input type="range" id="yslide" min="1984" max="2026" value="2026">
+    <div id="ydetail" class="callout"></div>
+    <div class="kpi-row" id="ykpi"></div>
+    <div class="src">Source: PNC. The 2020 value comes from PNC's FAQ (live performances were removed from the index that year) and is missing from PNC's year table. Percent changes are PNC's own. 2021 is compared by PNC with 2019.</div>
+  </div>
+</div>
+
+<!-- WHO COSTS WHAT -->
+<div class="panel" id="panel-who">
+  <div class="rc">
+    <h2>Who is eating the budget?</h2>
+    <div class="seg" id="wmode"></div>
+    <div id="wbars"></div>
+    <hr class="rule">
+    <div id="wgroups"></div>
+    <div class="callout" id="wnote"></div>
+    <div class="src">2026 edition prices, one set of each gift. "Birds" counts the partridge, doves, hens, calling birds, geese and swans. Shares and counts are ours.</div>
+  </div>
+  <div class="rc" id="ghcard" style="display:none">
+    <h2>Gift by gift, 1984 to 2026</h2>
+    <div class="seg" id="ghchips"></div>
+    <svg id="ghsvg" viewBox="0 0 360 230" width="100%" role="img" aria-label="Price of one gift by year"></svg>
+    <div class="callout" id="ghnote"></div>
+    <div class="src">Source: PNC Christmas Price Index, price history by gift. PNC restated its history in 2015, 2018 and 2019. Gaps are years when a gift was not priced.</div>
+  </div>
+</div>
+
+<!-- YOUR CHRISTMAS -->
+<div class="panel" id="panel-you">
+  <div class="rc">
+    <h2>Your Christmas</h2>
+    <div class="center" style="font-size:13px">Type the year you were born. Like a birthstone, with a price tag.</div>
+    <div class="center" style="margin:12px 0"><input id="byear" type="number" min="1900" max="2026" value="1995" style="font-family:'Courier Prime',monospace;font-weight:700;font-size:28px;width:140px;text-align:center;border:3px solid var(--ink);border-radius:8px;padding:6px;background:#fff;color:var(--ink)"></div>
+    <div id="bout"></div>
+  </div>
+  <div class="rc">
+    <h2>How long to work it off?</h2>
+    <div class="center" style="font-size:13px">Set your hourly wage. 2,080 hours is one year of full-time work.</div>
+    <div class="seg" id="wagechips"></div>
+    <div class="center" style="margin:6px 0 10px;font-size:14px">$ <input id="wage" type="number" min="1" max="1000" step="0.25" value="7.25" style="font-family:'Courier Prime',monospace;font-weight:700;font-size:22px;width:110px;text-align:center;border:3px solid var(--ink);border-radius:8px;padding:5px;background:#fff;color:var(--ink)"> / hour</div>
+    <div id="wout"></div>
+    <div class="src">Hours = price divided by your wage, before tax. The federal minimum wage ($7.25, unchanged since 2009) is the one PNC used until this year to price the eight maids-a-milking.</div>
+  </div>
+</div>
+
+<!-- BIG MAC -->
+<div class="panel" id="panel-bigmac">
+  <div class="rc">
+    <h2>True Love vs the Big Mac</h2>
+    <div class="center" style="font-size:13px">Two silly indices, both used by serious economists. Since 2000, which one inflated more?</div>
+    <svg id="bmsvg" viewBox="0 0 360 240" width="100%" role="img" aria-label="PNC Christmas Price Index and Big Mac price, indexed to 2000 = 100"></svg>
+    <div class="kpi-row" id="bmkpi"></div>
+    <div class="callout" id="bmnote"></div>
+  </div>
+  <div class="rc">
+    <h2>True Love's list, in Big Macs</h2>
+    <div class="center" style="font-size:13px">How many Big Macs does one set of 12 gifts cost each year?</div>
+    <svg id="bmsvg2" viewBox="0 0 360 230" width="100%" role="img" aria-label="Number of Big Macs that the 12 gifts cost, by year"></svg>
+    <div class="callout" id="bmnote2"></div>
+  </div>
+  <div class="rc">
+    <h2>Every gift, in Big Macs</h2>
+    <div id="bmbars"></div>
+    <div class="callout" id="bmnote3"></div>
+    <div class="src">Big Mac: The Economist's Big Mac Index data, US price, last reading of each year (mostly July). PNC publishes in November, so the pairing is approximate. Conversions are ours.</div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="panel" id="panel-quiz">
+  <div class="rc">
+    <h2>Are you True Love?</h2>
+    <div class="center" style="font-size:13px">Seven questions. All the answers are in this dashboard.</div>
+    <div id="quizBody" style="margin-top:12px"></div>
+  </div>
+  <details style="margin-bottom:14px;">
+    <summary>Methodology and sources</summary>
+    <p>Data: PNC Christmas Price Index, 2026 edition, published December 1, 2026 (prices of the 12 gifts, percent changes, "True Cost of Christmas", online total and core index), plus PNC's year totals 1984 to 2025 as originally published. In 2026 PNC changed how it prices the eight maids-a-milking (USDA wage growth instead of the federal minimum wage, which has not changed since 2009) and restated 2025: $51,569.72 and a True Cost of $219,010.98, against the originally published $51,476.12 and $218,542.98. Our 2025 point stays as originally published, so the series mixes the two methods; the difference is $93.60 a year, about 0.2%. PNC's +2.7% for 2026 is measured against the restated 2025 (dividing by the published figure would give +2.9%). We recomputed what can be recomputed: the 12 gifts add up to $52,983.24, the whole song (gift n bought in 13-n verses) to $223,602.76, the core index to $39,595.74 and the online totals to $57,216.78 and $258,495.86, exactly PNC's figures. Counts of birds, rings and people come from the verses (364 gifts). The 2025 edition's page disagreed with itself in three places: it named 1995 as the cheapest year in the table while 2020 is lower; it quoted both +133% and +157% since 1984 (our own check on the 2025 data gave +156.5%); and the 1995 drop was -26.4% in the text while the table gives -26.6%. The 2026 release compares the index with the BLS CPI of September (+3.7%, which includes a 20.4% jump in energy prices); the +223% since 1984 of the earlier page is not used. Big Mac prices: The Economist's Big Mac Index data (US price, last reading of each year, mostly July; github.com/TheEconomist/big-mac-data). PNC publishes in the winter, so the pairing with the Big Mac is approximate. The yearly-change correlation leaves out 2020 and 2021 (the pandemic distorts PNC's index) and rests on 24 years, so it is a rough guide. Hours of work are price divided by hourly wage, before tax, with 2,080 hours per full-time year. Not affiliated with PNC.</p>
+  </details>
+  <footer>THE TWELVE DAYS OF INFLATION &middot; @dumbdashboards &middot; NOVEMBER 2026 &middot; NOT AFFILIATED WITH PNC</footer>
+</div>
+
+<script>
+var INK = "#2b2118";
+
+/* Screeny drawn in its own 1080 box; screen = function returning svg for the screen area (x 310-770, y 350-710) */
+function screeny(screen){
+  var s = '';
+  s += '<ellipse cx="540" cy="905" rx="250" ry="32" fill="#000" opacity=".12"/>';
+  s += '<line x1="540" y1="300" x2="470" y2="195" stroke="' + INK + '" stroke-width="18" stroke-linecap="round"/>';
+  s += '<line x1="540" y1="300" x2="625" y2="185" stroke="' + INK + '" stroke-width="18" stroke-linecap="round"/>';
+  s += '<circle cx="470" cy="190" r="26" fill="#ff6fa5" stroke="' + INK + '" stroke-width="14"/><circle cx="628" cy="180" r="26" fill="#3fd0c9" stroke="' + INK + '" stroke-width="14"/>';
+  s += '<rect x="370" y="815" width="110" height="70" rx="30" fill="#fffaf0" stroke="' + INK + '" stroke-width="20"/>';
+  s += '<rect x="600" y="815" width="110" height="70" rx="30" fill="#fffaf0" stroke="' + INK + '" stroke-width="20"/>';
+  s += '<rect x="250" y="290" width="580" height="540" rx="110" fill="#fffaf0" stroke="' + INK + '" stroke-width="22"/>';
+  s += '<path d="M 300 770 Q 540 820 780 770" fill="none" stroke="#f1e6d2" stroke-width="22" stroke-linecap="round"/>';
+  s += '<rect x="310" y="350" width="460" height="360" rx="70" fill="#1f2a2a" stroke="' + INK + '" stroke-width="16"/>';
+  s += '<path d="M 350 390 Q 430 372 520 380" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="18" stroke-linecap="round"/>';
+  s += screen;
+  s += '<ellipse cx="285" cy="640" rx="26" ry="16" fill="#ff8fb3" opacity=".8"/><ellipse cx="795" cy="640" rx="26" ry="16" fill="#ff8fb3" opacity=".8"/>';
+  s += '<circle cx="380" cy="768" r="16" fill="#ffa24a" stroke="' + INK + '" stroke-width="10"/><circle cx="430" cy="768" r="16" fill="#7ad66f" stroke="' + INK + '" stroke-width="10"/>';
+  return s;
+}
+var G = "#7dff9b";
+function eyes(){ return '<rect x="410" y="440" width="56" height="70" rx="12" fill="' + G + '"/><rect x="614" y="440" width="56" height="70" rx="12" fill="' + G + '"/><rect x="418" y="448" width="18" height="18" rx="4" fill="#1f2a2a" opacity=".55"/><rect x="622" y="448" width="18" height="18" rx="4" fill="#1f2a2a" opacity=".55"/>'; }
+var SCREENS = {
+  hub: eyes() + '<path d="M 395 585 L 445 622 L 495 642 L 545 628 L 592 645 L 640 620 L 688 582" fill="none" stroke="' + G + '" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>',
+  movies: eyes() + '<path d="M 405 425 L 455 408 M 625 408 L 675 425" stroke="' + G + '" stroke-width="12" stroke-linecap="round"/>' +
+          '<path d="M 395 560 L 450 575 L 500 570 L 550 610 L 600 630 L 650 668 L 690 676" fill="none" stroke="#ff6f8f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="690" cy="676" r="12" fill="#ff6f8f"/>',
+  games: eyes() + '<rect x="400" y="585" width="280" height="62" rx="12" fill="none" stroke="' + G + '" stroke-width="10"/>' +
+          '<rect x="414" y="599" width="58" height="34" rx="5" fill="' + G + '"/><rect x="480" y="599" width="58" height="34" rx="5" fill="' + G + '"/><rect x="546" y="599" width="58" height="34" rx="5" fill="' + G + '"/><rect x="612" y="599" width="54" height="34" rx="5" fill="' + G + '" opacity=".22"/>',
+  sports: eyes() + '<path d="M 395 668 L 450 650 L 500 655 L 550 620 L 600 610 L 645 575" fill="none" stroke="#ffd84d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M 680 538 l 9 19 21 3 -15 15 4 21 -19 -10 -19 10 4 -21 -15 -15 21 -3 z" fill="#ffd84d"/>',
+  music: eyes() + '<rect x="402" y="610" width="34" height="50" rx="8" fill="' + G + '"/><rect x="452" y="580" width="34" height="80" rx="8" fill="#ff6fa5"/><rect x="502" y="560" width="34" height="100" rx="8" fill="' + G + '"/><rect x="552" y="590" width="34" height="70" rx="8" fill="#ffd84d"/><rect x="602" y="570" width="34" height="90" rx="8" fill="' + G + '"/><rect x="652" y="605" width="34" height="55" rx="8" fill="#3fd0c9"/>',
+  weird: '<path d="M 438 475 m -30 0 a 30 30 0 1 1 30 30 a 20 20 0 1 1 -20 -20 a 10 10 0 1 1 10 10" fill="none" stroke="' + G + '" stroke-width="10" stroke-linecap="round"/>' +
+         '<path d="M 642 475 m -30 0 a 30 30 0 1 1 30 30 a 20 20 0 1 1 -20 -20 a 10 10 0 1 1 10 10" fill="none" stroke="' + G + '" stroke-width="10" stroke-linecap="round"/>' +
+         '<ellipse cx="540" cy="620" rx="30" ry="36" fill="none" stroke="' + G + '" stroke-width="14"/>'
+};
+
+
+/* themed accessories, Screeny coordinates */
+var ACC = {
+  hub: '<circle cx="438" cy="475" r="66" fill="#ffffff" fill-opacity=".10" stroke="' + INK + '" stroke-width="16"/><circle cx="642" cy="475" r="66" fill="#ffffff" fill-opacity=".10" stroke="' + INK + '" stroke-width="16"/>' +
+       '<path d="M 504 470 Q 540 452 576 470" fill="none" stroke="' + INK + '" stroke-width="14" stroke-linecap="round"/>' +
+       '<line x1="372" y1="465" x2="312" y2="450" stroke="' + INK + '" stroke-width="12" stroke-linecap="round"/><line x1="708" y1="465" x2="768" y2="450" stroke="' + INK + '" stroke-width="12" stroke-linecap="round"/>',
+  sports: '<rect x="244" y="296" width="592" height="52" rx="22" fill="#ff6b6b" stroke="' + INK + '" stroke-width="14"/>' +
+          '<rect x="244" y="312" width="592" height="8" fill="#ffffff" opacity=".85"/><rect x="244" y="326" width="592" height="8" fill="#ffffff" opacity=".85"/>' +
+          '<path d="M 830 310 L 905 278 L 892 330 Z" fill="#ff6b6b" stroke="' + INK + '" stroke-width="12" stroke-linejoin="round"/><path d="M 830 334 L 900 360 L 870 392 Z" fill="#ff6b6b" stroke="' + INK + '" stroke-width="12" stroke-linejoin="round"/>' +
+          '<g transform="translate(790 868) scale(0.78)"><circle r="66" fill="#ffffff" stroke="' + INK + '" stroke-width="14"/><path d="M 0 -24 L 23 -7 L 14 20 L -14 20 L -23 -7 Z" fill="' + INK + '"/>' +
+          '<path d="M 0 -24 L 0 -60 M 23 -7 L 57 -18 M 14 20 L 35 50 M -14 20 L -35 50 M -23 -7 L -57 -18" stroke="' + INK + '" stroke-width="8" stroke-linecap="round"/></g>',
+  movies: '<rect x="372" y="428" width="140" height="96" rx="22" fill="#ff4d6d" fill-opacity=".85" stroke="' + INK + '" stroke-width="16"/>' +
+          '<rect x="568" y="428" width="140" height="96" rx="22" fill="#3fd0c9" fill-opacity=".85" stroke="' + INK + '" stroke-width="16"/>' +
+          '<path d="M 512 470 Q 540 452 568 470" fill="none" stroke="' + INK + '" stroke-width="14"/>' +
+          '<line x1="372" y1="456" x2="312" y2="440" stroke="' + INK + '" stroke-width="12" stroke-linecap="round"/><line x1="708" y1="456" x2="768" y2="440" stroke="' + INK + '" stroke-width="12" stroke-linecap="round"/>' +
+          '<g transform="translate(812 818) scale(0.8)"><circle cx="-40" cy="-78" r="30" fill="#fff4c9" stroke="' + INK + '" stroke-width="10"/><circle cx="0" cy="-92" r="32" fill="#fff4c9" stroke="' + INK + '" stroke-width="10"/><circle cx="40" cy="-78" r="30" fill="#fff4c9" stroke="' + INK + '" stroke-width="10"/>' +
+          '<path d="M -72 -66 L 72 -66 L 54 100 L -54 100 Z" fill="#ffffff" stroke="' + INK + '" stroke-width="14" stroke-linejoin="round"/>' +
+          '<path d="M -40 -66 L -30 100 M 0 -66 L 0 100 M 40 -66 L 30 100" stroke="#ff4d6d" stroke-width="18"/>' +
+          '<path d="M -72 -66 L 72 -66 L 54 100 L -54 100 Z" fill="none" stroke="' + INK + '" stroke-width="14" stroke-linejoin="round"/></g>',
+  games: '<g transform="translate(540 800)"><path d="M -170 -40 Q -170 -70 -130 -70 L 130 -70 Q 170 -70 170 -40 L 190 50 Q 200 100 150 100 Q 115 100 95 60 L -95 60 Q -115 100 -150 100 Q -200 100 -190 50 Z" fill="#c9b8ff" stroke="' + INK + '" stroke-width="16" stroke-linejoin="round"/>' +
+         '<rect x="-128" y="-30" width="20" height="60" rx="5" fill="' + INK + '"/><rect x="-148" y="-10" width="60" height="20" rx="5" fill="' + INK + '"/>' +
+         '<circle cx="105" cy="-18" r="15" fill="#ff6fa5" stroke="' + INK + '" stroke-width="7"/><circle cx="140" cy="8" r="15" fill="#7ad66f" stroke="' + INK + '" stroke-width="7"/><circle cx="70" cy="8" r="15" fill="#ffd84d" stroke="' + INK + '" stroke-width="7"/></g>' +
+         '<g transform="translate(790 190)" fill="#ff4d6d" stroke="' + INK + '" stroke-width="5"><rect x="0" y="0" width="22" height="22"/><rect x="22" y="-22" width="22" height="22"/><rect x="44" y="0" width="22" height="22"/><rect x="66" y="-22" width="22" height="22"/><rect x="88" y="0" width="22" height="22"/>' +
+         '<rect x="0" y="22" width="22" height="22"/><rect x="22" y="22" width="22" height="22"/><rect x="44" y="22" width="22" height="22"/><rect x="66" y="22" width="22" height="22"/><rect x="88" y="22" width="22" height="22"/>' +
+         '<rect x="22" y="44" width="22" height="22"/><rect x="44" y="44" width="22" height="22"/><rect x="66" y="44" width="22" height="22"/><rect x="44" y="66" width="22" height="22"/></g>',
+  music: '<path d="M 232 520 Q 232 210 540 210 Q 848 210 848 520" fill="none" stroke="' + INK + '" stroke-width="40" stroke-linecap="round"/>' +
+         '<path d="M 232 520 Q 232 210 540 210 Q 848 210 848 520" fill="none" stroke="#8ec5ff" stroke-width="18" stroke-linecap="round"/>' +
+         '<rect x="186" y="440" width="96" height="190" rx="40" fill="#8ec5ff" stroke="' + INK + '" stroke-width="16"/><rect x="798" y="440" width="96" height="190" rx="40" fill="#8ec5ff" stroke="' + INK + '" stroke-width="16"/>' +
+         '<g fill="' + INK + '" transform="translate(540 270) scale(0.86) translate(-540 -270)"><ellipse cx="150" cy="330" rx="26" ry="20"/><rect x="168" y="230" width="12" height="102"/><path d="M 168 230 q 40 10 46 50 q -16 -22 -46 -24 z"/>' +
+         '<ellipse cx="910" cy="300" rx="24" ry="18"/><ellipse cx="970" cy="282" rx="24" ry="18"/><rect x="926" y="200" width="11" height="100"/><rect x="984" y="182" width="11" height="100"/><path d="M 926 200 L 995 182 L 995 200 L 926 218 Z"/></g>',
+  weird: '<path d="M 400 312 L 430 290 L 455 312 L 482 286 L 510 310 L 540 284 L 570 310 L 598 286 L 625 312 L 652 290 L 680 312 L 560 110 Z" fill="#d6dbe2" stroke="' + INK + '" stroke-width="14" stroke-linejoin="round"/>' +
+         '<path d="M 470 270 L 548 140 M 600 270 L 570 160 M 520 230 L 590 230" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".8"/>' +
+         '<text x="190" y="300" font-family="Fredoka" font-weight="700" font-size="110" fill="' + INK + '">?</text><text x="860" y="420" font-family="Fredoka" font-weight="700" font-size="90" fill="' + INK + '" transform="rotate(14 880 390)">?</text>'
+};
+var CHEF = '<path d="M 400 300 L 400 240 Q 340 230 350 175 Q 362 120 425 135 Q 445 80 510 92 Q 545 60 590 92 Q 650 78 668 135 Q 735 122 735 180 Q 740 232 680 240 L 680 300 Z" fill="#ffffff" stroke="' + INK + '" stroke-width="16" stroke-linejoin="round"/>' +
+           '<path d="M 400 262 L 680 262" stroke="#f1e6d2" stroke-width="14"/>';
+
+
+
+/* =================== DATA =================== */
+/* ============================================================================================
+   AGENT TASKS (istruzioni per l'agente). Read this before touching the file.
+   Edit ONLY the data variables in this block. Do not change any other code.
+
+   TASK 1 - GIFT-BY-GIFT HISTORY (DONE on Dec 1, 2026 from the PNC interactive chart data; optional; when filled, a new card "Gift by gift" appears in the
+            "Who Costs What" tab by itself)
+   Where to look: https://www.pnc.com/en/about-pnc/topics/pnc-christmas-price-index.html
+     -> section "The PNC Christmas Price Index Gifts Through the Years". There is a "SELECT A GIFT"
+        dropdown (All Gifts, Partridge in a Pear Tree, ... Twelve Drummers Drumming) and a table of
+        prices by year, 1984 to 2026. Open "All Gifts" if it lists every gift per year; otherwise select
+        each of the 12 gifts one by one and read its price for every year.
+     Fallbacks if the table cannot be read: the same PNC page in other languages (/es/, /zh/), PNC's yearly
+        press releases (pnc.mediaroom.com), or Mary Pat Campbell's data posts (marypatcampbell.substack.com,
+        "Twelve Days of Christmas Costs -- Data Update"), which rebuild the series by component.
+   What to produce: replace "var GIFT_HISTORY = null;" below with an object
+        { 1984:[p1,p2,...,p12], 1985:[...], ..., 2026:[...] }
+     where the 12 numbers follow the order of GIFTS (1 Partridge ... 12 Drummers), in US dollars, and each
+     number is the price of THE WHOLE GROUP, like GIFTS[].price (e.g. the two turtle doves together = 750.00,
+     not 375). Use null for a gift that was not priced that year (in 2020 live performances, gifts 9 to 12,
+     were removed from the index).
+   Validate before saving:
+     - the 2026 row must equal the GIFTS prices exactly;
+     - for every year, the sum of the 12 numbers should be within about $1 of YT[year][0]. If a year does not
+       match, keep PNC's numbers, do not "fix" them, and list the mismatching years in your reply (PNC
+       restated history in 2015, 2018 and 2019, and has had wrong numbers on the page before);
+     - no missing years: 1984 to 2026 is 43 rows (2020 included).
+   Tell the user which source you used and the date.
+
+   TASK 2 - EDITION UPDATES: DONE for 2026 (loaded on Dec 1, 2026 from PNC's release). For the next edition,
+   repeat: update EDITION, the 12 prices and percent changes in GIFTS, EXTRA (core, online, changes, the BLS
+   figure PNC quotes), add YT[year] = [total, percent change], add a YEAR_NOTES line, and BIGMAC[year] from
+   github.com/TheEconomist/big-mac-data (US row of output-data/big-mac-full-index.csv, last reading of the year).
+   Then search the file for the previous edition year inside strings and update them. Re-check: SET and TRUE
+   (computed in the page) must equal PNC's total and "True Cost of Christmas". Report differences, do not adjust.
+   NOTE on the maids-a-milking (gift 8): until 2025 PNC priced them at the federal minimum wage ($58 for the 8
+   maids); from 2026 it uses USDA wage growth and restated 2025 to $151.60 (set total $51,569.72). In
+   GIFT_HISTORY keep PNC's published values and mention the break in method. The interactive PNC site
+   https://www.pncchristmaspriceindex.com/ (linked from the 2026 release) is a good place to read the per-gift
+   history for TASK 1.
+   ============================================================================================ */
+var GIFT_HISTORY = {
+  1984:[32.52,99.28,15.23,280,325,150,13120.86,26.8,1511.78,2903.36,748.96,809.78],
+  1985:[31.52,99.28,15.23,280,325,150,13120.86,26.8,1557,2990.46,771.36,834],
+  1986:[44.95,104,15,280,275,150,13120.86,26.8,1602,3077.18,791.78,856.08],
+  1987:[44.95,104,15,280,750,150,13120.86,26.8,1800,3458.75,819.08,885.6],
+  1988:[39.95,104,15,280,625,150,13120.86,26.8,1800,3458.75,839.56,907.74],
+  1989:[39.95,104,15,280,750,150,13120.86,26.8,2084.4,4005.23,880.51,952.02],
+  1990:[27.48,104,15,280,600,150,13120.86,30.4,2417.9,4646.07,921.46,996.3],
+  1991:[27.5,104,15,280,412.5,150,13120.86,34,2555.72,4910.9,976.07,1055.34],
+  1992:[27.5,104,15,280,300,150,13120.86,34,2606.83,5058.23,1023.85,1107],
+  1993:[34.99,104,15,280,325,150,13120.86,34,2606.83,5209.98,1051.15,1136.52],
+  1994:[34.99,104,15,280,450,150,13120.86,34,2606.83,5209.98,1078.45,1166.04],
+  1995:[27.5,104,15,280,325,150,6560.43,34,2606.83,5501.74,1078.45,1166.04],
+  1996:[27.5,104,15,280,325,150,6560.43,38,3258.54,5501.74,1105.75,1195.56],
+  1997:[45,104,15,280,325,150,6560.43,41.2,3258.54,5721.81,1105.75,1195.56],
+  1998:[104.99,104,15,280,250,150,6560.43,41.2,3932.72,5933.52,1146.7,1239.84],
+  1999:[113,104,15,280,250,150,6560.43,41.2,3932.72,6111.53,1433.37,1549.8],
+  2000:[113,104,15,280,250,150,6560.43,41.2,3932.72,6325.43,1501.63,1623.6],
+  2001:[140,120.64,15,316,375,150,6560.43,41.2,4019.24,6515.19,1569.89,1697.4],
+  2002:[102.5,120.64,15,316,382.5,150,3936.26,41.2,4107.66,6775.8,1569.89,1697.4],
+  2003:[77.5,120.64,15,400,361.25,150,6560.44,41.2,4230.89,6775.8,1927.51,2084.06],
+  2004:[93,83.2,45,396,255,210,6560.44,41.2,4400.13,6979.07,1996.35,2158.49],
+  2005:[104.99,83.2,45,399.96,325,300,7872.53,41.2,4576.14,6979.07,1996.35,2158.49],
+  2006:[144.99,83.2,45,479.96,325,300,7872.53,41.2,4759.19,7188.44,2065.19,2232.92],
+  2007:[164.99,83.2,45,599.96,395,360,7872.53,46.8,4759.19,7404.09,2152.11,2326.91],
+  2008:[219.99,114.4,30,599.96,349.95,240,10496.71,52.4,4759.19,7626.21,2221.53,2401.97],
+  2009:[159.99,116.44,45,599.96,499.95,150,9840.67,58,5473.07,7626.21,2221.53,2401.97],
+  2010:[161.99,208,150,599.96,649.95,150,10500,58,6294.03,8236.31,2290.4,2476.43],
+  2011:[184.99,260,150,519.96,645,162,11812.5,58,6294.03,8236.31,2359.81,2551.47],
+  2012:[204.99,260,165,519.96,750,210,13125,58,6294.03,8236.31,2490.46,2692.73],
+  2013:[199.99,260,165,599.96,750,210,13125,58,7552.84,9059.94,2561.62,2769.66],
+  2014:[207.68,260,181.5,599.96,750,360,13125,58,7552.84,9241.14,2561.62,2769.66],
+  2015:[214.99,290,181.5,599.96,750,360,13125,58,7552.84,9518.37,2561.62,2769.66],
+  2016:[209.99,375,181.5,599.96,750,360,13125,58,7552.84,9518.37,2632.78,2846.6],
+  2017:[219.95,375,181.5,599.96,825,360,13125,58,7552.84,9708.74,2632.78,2846.6],
+  2018:[220.13,375,181.5,599.96,750,390,13125,58,7552.84,10000,2726.1,2947.5],
+  2019:[210.17,300,181.5,599.96,825,420,13125,58,7552.84,10000,2748.87,2972.25],
+  2020:[210.18,450,210,599.96,945,570,13125,58,null,null,null,null],
+  2021:[222.68,450,255,599.96,895,660,13125,58,7552.84,11260,2943.93,3183.17],
+  2022:[280.18,600,318.75,599.96,1245,720,13125,58,8308.12,13980,3021.39,3266.93],
+  2023:[319.18,750,330,599.96,1245,780,13125,58,8308.12,14539.2,3207.38,3468.02],
+  2024:[370.18,750,346.5,599.96,1245,900,13125,58,8557.37,15579.65,3714.96,4016.85],
+  2025:[420.18,750,346.5,599.96,1649.9,930,13125,58,8856.88,16836.14,3797.48,4106.08],
+  2026:[430.18,750,360,599.96,1649.9,930,13387.5,156.16,9193.44,17000,4076.1,4450]
+};
+
+var EDITION = 2026;
+var GIFTS = [
+  {n:1,  name:"Partridge in a Pear Tree", unit:"Partridge", price:430.18,   chg:2.4,  kind:"bird"},
+  {n:2,  name:"Turtle Doves",             unit:"Dove",      price:750.00,   chg:0.0,  kind:"bird"},
+  {n:3,  name:"French Hens",              unit:"Hen",       price:360.00,   chg:3.9,  kind:"bird"},
+  {n:4,  name:"Calling Birds",            unit:"Bird",      price:599.96,   chg:0.0,  kind:"bird"},
+  {n:5,  name:"Gold Rings",               unit:"Ring",      price:1649.90,  chg:0.0,  kind:"rings"},
+  {n:6,  name:"Geese-a-Laying",           unit:"Goose",     price:930.00,   chg:0.0,  kind:"bird"},
+  {n:7,  name:"Swans-a-Swimming",         unit:"Swan",      price:13387.50, chg:2.0,  kind:"bird"},
+  {n:8,  name:"Maids-a-Milking",          unit:"Maid",      price:156.16,   chg:3.0,  kind:"maids"},
+  {n:9,  name:"Ladies Dancing",           unit:"Lady",      price:9193.44,  chg:3.8,  kind:"perf"},
+  {n:10, name:"Lords-a-Leaping",          unit:"Lord",      price:17000.00, chg:1.0,  kind:"perf"},
+  {n:11, name:"Pipers Piping",            unit:"Piper",     price:4076.10,  chg:7.3,  kind:"perf"},
+  {n:12, name:"Drummers Drumming",        unit:"Drummer",   price:4450.00,  chg:8.4,  kind:"perf"}
+];
+var EXTRA = {core:39595.74, coreChg:3.0, online:57216.78, onlineChg:2.6, trueCostChg:2.1, setChg:2.7, bls:3.7, prevSet:51569.72, prevTrue:219010.98};
+/* year: [total, percent change reported by PNC] */
+var YT = {2026:[52983.24,2.7],2025:[51476.12,4.5],2024:[49263.47,5.4],2023:[46729.86,2.7],2022:[45523.27,10.5],2021:[41205.58,5.7],2020:[16168.10,-58.5],2019:[38993.59,0.2],2018:[38926.03,1.0],2017:[38648.49,0.7],2016:[38373.16,0.6],2015:[38140.66,0.8],2014:[37826.12,1.0],2013:[37469.74,6.6],2012:[35160.79,5.3],2011:[33380.29,4.6],2010:[31916.99,8.8],2009:[29329.29,0.3],2008:[29248.81,11.0],2007:[26342.01,2.6],2006:[25664.51,2.6],2005:[25004.59,7.1],2004:[23340.54,2.1],2003:[22862.72,18.4],2002:[19311.31,-10.7],2001:[21616.45,3.0],2000:[20989.28,1.7],1999:[20629.13,4.0],1998:[19828.86,5.1],1997:[18870.23,1.3],1996:[18629.46,4.0],1995:[17848.99,-26.4],1994:[24316.41,0.8],1993:[24132.91,1.0],1992:[23890.17,0.8],1991:[23701.86,1.4],1990:[23366.09,4.0],1989:[22462.87,4.9],1988:[21419.24,-0.4],1987:[21505.36,5.5],1986:[20392.29,0.7],1985:[20248.90,0.9],1984:[20069.58,1.5]};
+/* US Big Mac price (dollars), The Economist's Big Mac Index data, last reading of each year */
+var BIGMAC = {2000:2.24,2001:2.24,2002:2.35,2003:2.46,2004:2.47,2005:2.58,2006:2.78,2007:3,2008:3.21,2009:3.43,2010:3.53,2011:3.64,2012:3.96,2013:4.18,2014:4.29,2015:4.29,2016:4.5,2017:4.5,2018:4.62,2019:4.71,2020:4.82,2021:4.93,2022:5.15,2023:5.58,2024:5.69,2025:6.01,2026:6.22};
+var YEAR_NOTES = {1984:"The first index. Created as a light read for clients of a Philadelphia bank.", 1988:"One of only 4 years PNC's index went down.", 1995:"The cheapest year in PNC's year table (only the 2020 pandemic value is lower), after a -26.4% drop. PNC's table does not break down why; it says swans are usually the most volatile gift.", 2002:"Down 10.7%, then up 18.4% the next year.", 2003:"The biggest jump of the table: +18.4%.", 2008:"+11.0% in the financial-crisis year.", 2020:"Live performances were removed from the index (they were not available), so the bill fell 58.5%. PNC's year table skips this year.", 2021:"Performers are back. PNC compares with 2019, not 2020: +5.7%.", 2022:"+10.5%, the biggest jump since 2008.", 2025:"Five Gold Rings jumped 32.5% with the price of gold. PNC later restated this year to $51,569.72 (see 2026). The value shown is the one originally published.", 2026:"The band gets a raise: drummers +8.4%, pipers +7.3%. The gold rings held steady after +32.5%. PNC changed how it prices the eight maids (USDA wage growth instead of the federal minimum wage) and restated 2025 to $51,569.72, so its +2.7% is measured against that."};
+
+/* =================== helpers =================== */
+function money(v, d){ return '$' + v.toLocaleString('en-US', {minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d}); }
+function short(v){ return v >= 1000 ? '$' + (v / 1000).toFixed(v >= 100000 ? 0 : 1) + 'K' : '$' + Math.round(v); }
+function pct(v){ return (v > 0 ? '+' : '') + v.toFixed(1) + '%'; }
+function cls(v){ return v > 0 ? 'up' : (v < 0 ? 'dn' : 'flat'); }
+var ORD = ['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth'];
+var SET = GIFTS.reduce(function(a, g){ return a + g.price; }, 0);
+var TRUE = GIFTS.reduce(function(a, g){ return a + g.price * (13 - g.n); }, 0);
+function el(id){ return document.getElementById(id); }
+
+/* tabs */
+document.querySelectorAll('.tab-btn').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.tab-btn').forEach(function(x){ x.classList.remove('active'); });
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+    b.classList.add('active'); el('panel-' + b.dataset.tab).classList.add('active');
+  });
+});
+
+/* mascot: Screeny the cashier, with a Santa hat */
+(function(){
+  var hat = '<g transform="rotate(12 700 300)"><path d="M 592 304 Q 628 188 748 160 Q 736 232 796 304 Z" fill="#d8232f" stroke="#2b2118" stroke-width="14" stroke-linejoin="round"/><rect x="580" y="292" width="226" height="46" rx="23" fill="#fffdf7" stroke="#2b2118" stroke-width="14"/><circle cx="752" cy="160" r="32" fill="#fffdf7" stroke="#2b2118" stroke-width="14"/></g>';
+  el('mascot').innerHTML = '<svg viewBox="130 90 820 840" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Screeny, the dumbdashboards mascot, in a Santa hat">' + screeny(SCREENS.hub) + hat + '</svg>';
+})();
+
+/* =================== 1. RECEIPT =================== */
+(function(){
+  var mode = 'set';
+  var seg = el('modeSeg');
+  [['set','One set (12 gifts)'],['song','The whole song (364)']].forEach(function(m){
+    var b = document.createElement('button'); b.className = 'chip' + (m[0] === mode ? ' active' : ''); b.textContent = m[1];
+    b.addEventListener('click', function(){ mode = m[0]; seg.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('active'); }); b.classList.add('active'); draw(); });
+    seg.appendChild(b);
+  });
+  function draw(){
+    var h = '';
+    GIFTS.forEach(function(g){
+      if (mode === 'set') {
+        h += '<div class="line"><span class="q">' + g.n + '</span><span class="nm">' + g.name + '</span><span class="dots"></span><span class="pr">' + money(g.price) + '</span><span class="ch ' + cls(g.chg) + '">' + (g.chg === 0 ? 'flat' : pct(g.chg)) + '</span></div>';
+      } else {
+        var items = g.n * (13 - g.n), sets = 13 - g.n;
+        h += '<div class="line"><span class="q">' + items + '</span><span class="nm">' + g.unit + (items > 1 ? 's' : '') + ' <span style="color:var(--dim);font-size:11px">(' + sets + ' x ' + money(g.price) + ')</span></span><span class="dots"></span><span class="pr">' + money(g.price * sets) + '</span></div>';
+      }
+    });
+    el('rlines').innerHTML = h;
+    var t = '';
+    if (mode === 'set') {
+      t += '<div class="tot"><span>SUBTOTAL</span><span>' + money(SET) + '</span></div>';
+      t += '<div class="line"><span class="nm">Without the swans ("core")</span><span class="dots"></span><span class="pr">' + money(EXTRA.core) + '</span><span class="ch up">' + pct(EXTRA.coreChg) + '</span></div>';
+      t += '<div class="line"><span class="nm">If you shop online</span><span class="dots"></span><span class="pr">' + money(EXTRA.online) + '</span><span class="ch up">' + pct(EXTRA.onlineChg) + '</span></div>';
+      t += '<div class="tot big"><span>TOTAL</span><span>' + money(SET) + '</span></div><div class="center"><span class="stamp">' + pct(EXTRA.setChg) + ' VS 2025 (RESTATED)</span></div>';
+      el('rnote').innerHTML = '<b>Notes from the cashier:</b> the pear tree ($410.00) costs 20 times the partridge ($20.18). This year PNC stopped pricing the eight maids at the federal minimum wage ($58 for years) and switched to USDA wage growth: they now cost ' + money(GIFTS[7].price) + '. ' + GIFTS.filter(function(g){ return g.chg === 0; }).length + ' of the 12 gifts did not change price, and the gold rings held at ' + money(GIFTS[4].price) + ' after jumping 32.5% last year.';
+    } else {
+      t += '<div class="tot"><span>364 GIFTS</span><span></span></div>';
+      t += '<div class="tot big"><span>TOTAL</span><span>' + money(TRUE) + '</span></div><div class="center"><span class="stamp">' + pct(EXTRA.trueCostChg) + ' VS 2025 (RESTATED)</span></div>';
+      el('rnote').innerHTML = '<b>Notes from the cashier:</b> in the whole song you get 184 birds, 40 rings and 140 people. The seven swans alone are bought in 6 verses: ' + money(GIFTS[6].price * 6) + ', more than a third of the bill.';
+    }
+    el('rtotals').innerHTML = t;
+  }
+  draw();
+})();
+
+/* =================== 2. DAY BY DAY =================== */
+(function(){
+  var cum = [], day = [], run = 0;
+  for (var d = 1; d <= 12; d++){ var db = GIFTS.slice(0, d).reduce(function(a, g){ return a + g.price; }, 0); day.push(db); run += db; cum.push(run); }
+  var cur = 1, timer = null;
+  var sl = el('dslide');
+  function counts(d){
+    var birds = 0, rings = 0, people = 0, total = 0;
+    for (var k = 1; k <= d; k++){ for (var j = 1; j <= k; j++){ var g = GIFTS[j - 1], n = j; total += n; if (g.kind === 'bird') birds += n; else if (g.kind === 'rings') rings += n; else people += n; } }
+    return {birds:birds, rings:rings, people:people, total:total};
+  }
+  function draw(){
+    var d = cur, c = counts(d);
+    el('dtitle').textContent = 'On the ' + ORD[d] + ' day...';
+    var give = [];
+    for (var j = d; j >= 1; j--) give.push('<b>' + j + '</b> ' + (j === 1 ? GIFTS[0].name.replace('Partridge in a Pear Tree', 'Partridge in a Pear Tree') : GIFTS[j - 1].name));
+    el('dgive').innerHTML = give.join('<br>');
+    el('dkpi').innerHTML =
+      '<div class="kpi"><div class="v">' + money(day[d - 1], 0) + '</div><div class="l">that day\'s bill</div></div>' +
+      '<div class="kpi"><div class="v">' + money(cum[d - 1], 0) + '</div><div class="l">running total</div></div>' +
+      '<div class="kpi"><div class="v">' + c.total + '</div><div class="l">gifts delivered (' + c.birds + ' birds, ' + c.rings + ' rings, ' + c.people + ' people)</div></div>';
+    var W = 360, H = 220, L = 12, B = 190, T = 24, max = cum[11], bw = (W - L * 2) / 12, s = '';
+    cum.forEach(function(v, i){
+      var h = (B - T) * v / max, on = i + 1 === d, past = i + 1 < d;
+      s += '<rect x="' + (L + i * bw + 3) + '" y="' + (B - h) + '" width="' + (bw - 6) + '" height="' + h + '" fill="' + (on ? '#c8202f' : (past ? '#1f6b4a' : '#e4dcc7')) + '" stroke="#2a2118" stroke-width="1.6"/>';
+      s += '<text x="' + (L + i * bw + bw / 2) + '" y="' + (B + 14) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#2a2118">' + (i + 1) + '</text>';
+      if (on || i === 11 || i === 6) s += '<text x="' + (L + i * bw + bw / 2) + '" y="' + (B - h - 5) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#2a2118">' + short(v) + '</text>';
+    });
+    s += '<text x="' + (L + 6 * bw + bw / 2) + '" y="' + (B + 30) + '" text-anchor="middle" font-size="10" fill="#c8202f" font-weight="700">swans arrive</text>';
+    el('dchart').innerHTML = s;
+    var note = d < 7 ? 'So far so good. The first six days cost ' + money(cum[5], 0) + ' in total. Wait for the swans.' : (d === 7 ? '<b>The swans arrive.</b> That day\'s bill jumps from ' + money(day[5], 0) + ' to ' + money(day[6], 0) + ', ' + (day[6] / day[5]).toFixed(1) + ' times more.' : 'The swans are now in every verse. Each day adds at least ' + money(GIFTS[6].price, 0) + ' of swans on top of everything else.');
+    el('dnote').innerHTML = note;
+    sl.value = d;
+  }
+  function step(){ if (cur < 12) { cur++; draw(); } else stop(); }
+  function stop(){ if (timer) { clearInterval(timer); timer = null; } el('play').textContent = 'PLAY'; }
+  el('play').addEventListener('click', function(){
+    if (timer) { stop(); return; }
+    if (cur >= 12) cur = 1;
+    draw(); el('play').textContent = 'PAUSE'; timer = setInterval(step, 1100);
+  });
+  el('reset').addEventListener('click', function(){ stop(); cur = 1; draw(); });
+  sl.addEventListener('input', function(){ stop(); cur = parseInt(sl.value, 10); draw(); });
+  draw();
+})();
+
+/* =================== 3. 42 YEARS =================== */
+(function(){
+  var years = []; for (var y = 1984; y <= EDITION; y++) years.push(y);
+  var mode = 'price', sel = EDITION;
+  var seg = el('ymode');
+  [['price','Price ($)'],['change','Yearly change (%)']].forEach(function(m){
+    var b = document.createElement('button'); b.className = 'chip' + (m[0] === mode ? ' active' : ''); b.textContent = m[1];
+    b.addEventListener('click', function(){ mode = m[0]; seg.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('active'); }); b.classList.add('active'); draw(); });
+    seg.appendChild(b);
+  });
+  var sl = el('yslide'); sl.max = EDITION;
+  function draw(){
+    var W = 360, H = 250, L = 38, R = 28, T = 16, B = 28;
+    function X(y){ return L + (y - 1984) / (EDITION - 1984) * (W - L - R); }
+    var s = '';
+    if (mode === 'price'){
+      function Y(v){ return H - B - v / 55000 * (H - B - T); }
+      [0,10000,20000,30000,40000,50000].forEach(function(v){ s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#e6dec9"/><text x="' + (L - 4) + '" y="' + (Y(v) + 3) + '" text-anchor="end" font-size="9" fill="#7b6e5e">' + (v ? '$' + v / 1000 + 'K' : '0') + '</text>'; });
+      var pts = years.map(function(y){ return [X(y), Y(YT[y][0]), y]; });
+      var path = '', dash = '';
+      pts.forEach(function(p, i){ path += (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ' '; });
+      s += '<path d="' + path + '" fill="none" stroke="#1f6b4a" stroke-width="3" stroke-linejoin="round"/>';
+      var i20 = 2020 - 1984;
+      s += '<path d="M ' + pts[i20 - 1][0] + ' ' + pts[i20 - 1][1] + ' L ' + pts[i20][0] + ' ' + pts[i20][1] + ' L ' + pts[i20 + 1][0] + ' ' + pts[i20 + 1][1] + '" fill="none" stroke="#c8202f" stroke-width="3" stroke-dasharray="4 3"/>';
+      s += '<circle cx="' + pts[i20][0] + '" cy="' + pts[i20][1] + '" r="4" fill="#c8202f"/><text x="' + (pts[i20][0] - 4) + '" y="' + (pts[i20][1] + 14) + '" text-anchor="end" font-size="9" font-weight="700" fill="#c8202f">2020: no live acts</text>';
+      var p95 = pts[1995 - 1984]; s += '<circle cx="' + p95[0] + '" cy="' + p95[1] + '" r="4" fill="#c8202f"/><text x="' + (p95[0] + 3) + '" y="' + (p95[1] + 14) + '" font-size="9" font-weight="700" fill="#c8202f">1995 -26%</text>';
+      var p03 = pts[2003 - 1984]; s += '<text x="' + (p03[0] - 2) + '" y="' + (p03[1] - 8) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#2a2118">2003 +18%</text>';
+      var pe = pts[pts.length - 1]; s += '<text x="' + (pe[0] - 10) + '" y="' + (pe[1] - 4) + '" text-anchor="end" font-size="10" font-weight="700" fill="#2a2118">' + money(YT[EDITION][0], 0) + '</text>';
+      var ps = pts[sel - 1984]; s += '<line x1="' + ps[0] + '" x2="' + ps[0] + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#2a2118" stroke-dasharray="3 3"/><circle cx="' + ps[0] + '" cy="' + ps[1] + '" r="6" fill="#c8202f" stroke="#2a2118" stroke-width="2"/>';
+    } else {
+      var lo = -30, hi = 20;
+      function Y2(v){ return H - B - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (H - B - T); }
+      [-30,-20,-10,0,10,20].forEach(function(v){ s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y2(v) + '" y2="' + Y2(v) + '" stroke="' + (v === 0 ? '#2a2118' : '#e6dec9') + '"/><text x="' + (L - 4) + '" y="' + (Y2(v) + 3) + '" text-anchor="end" font-size="9" fill="#7b6e5e">' + (v > 0 ? '+' : '') + v + '%</text>'; });
+      var bw = (W - L - R) / years.length;
+      years.forEach(function(y){ var v = YT[y][1], x = X(y) - bw / 2 + 1; var y0 = Y2(0), y1 = Y2(v);
+        s += '<rect x="' + x + '" y="' + Math.min(y0, y1) + '" width="' + (bw - 2) + '" height="' + Math.max(1, Math.abs(y1 - y0)) + '" fill="' + (v < 0 ? '#c8202f' : '#1f6b4a') + '" opacity="' + (y === sel ? 1 : .8) + '" stroke="' + (y === sel ? '#2a2118' : 'none') + '" stroke-width="1.5"/>'; });
+      s += '<text x="' + (X(2020) - 6) + '" y="' + (Y2(-30) - 4) + '" text-anchor="end" font-size="9" font-weight="700" fill="#c8202f">2020: -58.5% (off the chart)</text>';
+    }
+    [1984,1995,2005,2015,EDITION].forEach(function(y){ s += '<text x="' + X(y) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="10" fill="#2a2118">' + y + '</text>'; });
+    el('ychart').innerHTML = s;
+    var v = YT[sel];
+    el('ydetail').innerHTML = '<b>' + sel + '</b>: ' + money(v[0]) + ' (<span class="' + cls(v[1]) + '">' + pct(v[1]) + '</span>)' + (YEAR_NOTES[sel] ? '<br>' + YEAR_NOTES[sel] : '');
+    sl.value = sel;
+  }
+  sl.addEventListener('input', function(){ sel = parseInt(sl.value, 10); draw(); });
+  el('ychart').addEventListener('click', function(e){ var r = el('ychart').getBoundingClientRect(); var x = (e.clientX - r.left) / r.width * 360; var y = Math.round(1984 + (x - 38) / (360 - 38 - 28) * (EDITION - 1984)); sel = Math.max(1984, Math.min(EDITION, y)); draw(); });
+  var drops = years.filter(function(y){ return YT[y][1] < 0; });
+  el('ykpi').innerHTML =
+    '<div class="kpi"><div class="v">+' + ((YT[EDITION][0] / YT[1984][0] - 1) * 100).toFixed(0) + '%</div><div class="l">PNC index since 1984 (our check)</div></div>' +
+    '<div class="kpi"><div class="v" style="font-size:15px;line-height:1.35;padding-top:3px">+' + EXTRA.setChg + '% vs +' + EXTRA.bls + '%</div><div class="l">this year: PNC index vs consumer prices (BLS, September)</div></div>' +
+    '<div class="kpi"><div class="v">' + drops.length + '</div><div class="l">years it went down: ' + drops.join(', ') + '</div></div>';
+  draw();
+})();
+
+/* =================== 4. WHO COSTS WHAT =================== */
+(function(){
+  var mode = 'price';
+  var seg = el('wmode');
+  [['price','Price'],['chg','2026 change']].forEach(function(m){
+    var b = document.createElement('button'); b.className = 'chip' + (m[0] === mode ? ' active' : ''); b.textContent = m[1];
+    b.addEventListener('click', function(){ mode = m[0]; seg.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('active'); }); b.classList.add('active'); draw(); });
+    seg.appendChild(b);
+  });
+  var COL = {bird:'#1f6b4a', rings:'#e0a826', maids:'#7b6e5e', perf:'#c8202f'};
+  function draw(){
+    var list = GIFTS.slice().sort(function(a, b){ return mode === 'price' ? b.price - a.price : b.chg - a.chg; });
+    var mx = mode === 'price' ? list[0].price : Math.max.apply(null, GIFTS.map(function(g){ return g.chg; }));
+    el('wbars').innerHTML = list.map(function(g){
+      var v = mode === 'price' ? g.price : g.chg;
+      return '<div class="barrow"><div class="top"><span>' + g.name + '</span><b>' + (mode === 'price' ? money(g.price) : (g.chg === 0 ? 'no change' : pct(g.chg))) + '</b></div><div class="bar"><i style="width:' + Math.max(g.chg === 0 && mode !== 'price' ? 0 : 2, v / mx * 100) + '%;background:' + COL[g.kind] + '"></i></div></div>';
+    }).join('');
+  }
+  draw();
+  var sum = function(k){ return GIFTS.filter(function(g){ return g.kind === k; }).reduce(function(a, g){ return a + g.price; }, 0); };
+  var shares = [['Performers (ladies, lords, pipers, drummers)', sum('perf'), COL.perf], ['Birds', sum('bird'), COL.bird], ['Gold rings', sum('rings'), COL.rings], ['Maids-a-milking', sum('maids'), COL.maids]];
+  el('wgroups').innerHTML = '<div style="font-weight:700;margin-bottom:6px">Where the $' + Math.round(SET).toLocaleString('en-US') + ' goes</div>' + shares.map(function(s){
+    var p = s[1] / SET * 100; return '<div class="barrow"><div class="top"><span>' + s[0] + '</span><b>' + p.toFixed(p < 1 ? 1 : 0) + '%</b></div><div class="bar"><i style="width:' + Math.max(1.5, p) + '%;background:' + s[2] + '"></i></div></div>'; }).join('');
+  var top3 = GIFTS.slice().sort(function(a, b){ return b.price - a.price; }).slice(0, 3);
+  var t3 = top3.reduce(function(a, g){ return a + g.price; }, 0);
+  el('wnote').innerHTML = '<b>Three gifts are ' + (t3 / SET * 100).toFixed(0) + '% of the bill:</b> ' + top3.map(function(g){ return g.name; }).join(', ') + '. Everything else together is ' + ((1 - t3 / SET) * 100).toFixed(0) + '%. The rings are ' + money(1649.90 / 5) + ' each.';
+})();
+
+/* ---- Gift by gift (shows only when GIFT_HISTORY is filled) ---- */
+(function(){
+  if (!GIFT_HISTORY) return;
+  var ys = Object.keys(GIFT_HISTORY).map(Number).sort(function(a, b){ return a - b; });
+  if (ys.length < 10) return;
+  el('ghcard').style.display = '';
+  var SHORT = ['Partridge','Doves','Hens','Calling birds','Rings','Geese','Swans','Maids','Ladies','Lords','Pipers','Drummers'];
+  var sel = 6, y0 = ys[0], y1 = ys[ys.length - 1];
+  var chips = el('ghchips');
+  SHORT.forEach(function(n, i){
+    var b = document.createElement('button'); b.className = 'chip' + (i === sel ? ' active' : ''); b.textContent = n;
+    b.addEventListener('click', function(){ sel = i; chips.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('active'); }); b.classList.add('active'); draw(); });
+    chips.appendChild(b);
+  });
+  function draw(){
+    var vals = ys.map(function(y){ var v = GIFT_HISTORY[y][sel]; return v == null ? null : v; });
+    var known = vals.filter(function(v){ return v != null; });
+    var mx = Math.max.apply(null, known), W = 360, H = 230, L = 46, R = 26, T = 18, B = 28;
+    var step = mx > 20000 ? 10000 : mx > 8000 ? 5000 : mx > 3000 ? 2000 : mx > 1200 ? 500 : mx > 400 ? 200 : 100, top = Math.ceil(mx / step) * step;
+    function X(y){ return L + (y - y0) / (y1 - y0) * (W - L - R); }
+    function Y(v){ return H - B - v / top * (H - B - T); }
+    var s = '';
+    for (var g = 0; g <= top; g += step) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="#e6dec9"/><text x="' + (L - 4) + '" y="' + (Y(g) + 3) + '" text-anchor="end" font-size="9" fill="#7b6e5e">' + (g >= 1000 ? '$' + g / 1000 + 'K' : '$' + g) + '</text>';
+    var d = '', pen = false;
+    ys.forEach(function(y, i){ var v = vals[i]; if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(y).toFixed(1) + ' ' + Y(v).toFixed(1) + ' '; pen = true; });
+    s += '<path d="' + d + '" fill="none" stroke="#c8202f" stroke-width="3" stroke-linejoin="round"/>';
+    var iF = vals.findIndex(function(v){ return v != null; }), iL = vals.length - 1;
+    s += '<circle cx="' + X(ys[iF]) + '" cy="' + Y(vals[iF]) + '" r="4.5" fill="#2a2118"/><circle cx="' + X(ys[iL]) + '" cy="' + Y(vals[iL]) + '" r="5" fill="#c8202f" stroke="#2a2118" stroke-width="2"/>';
+    s += '<text x="' + (X(ys[iL]) - 8) + '" y="' + (Y(vals[iL]) - 8) + '" text-anchor="end" font-size="10" font-weight="700" fill="#2a2118">' + money(vals[iL], 0) + '</text>';
+    [y0, 1995, 2005, 2015, y1].forEach(function(y){ if (y >= y0 && y <= y1) s += '<text x="' + X(y) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="10" fill="#2a2118">' + y + '</text>'; });
+    el('ghsvg').innerHTML = s;
+    var jump = null;
+    for (var i = 1; i < ys.length; i++){ if (vals[i] != null && vals[i - 1] != null && vals[i - 1] > 0){ var c = (vals[i] / vals[i - 1] - 1) * 100; if (!jump || Math.abs(c) > Math.abs(jump.c)) jump = {y:ys[i], c:c}; } }
+    var iMax = vals.indexOf(mx), ch = (vals[iL] / vals[iF] - 1) * 100;
+    el('ghnote').innerHTML = '<b>' + GIFTS[sel].name + '</b>: ' + money(vals[iF], 0) + ' in ' + ys[iF] + ', ' + money(vals[iL], 0) + ' in ' + ys[iL] + ' (<span class="' + cls(ch) + '">' + pct(ch) + '</span>). Highest: ' + money(mx, 0) + ' in ' + ys[iMax] + '.' + (jump ? ' Biggest yearly move: ' + pct(jump.c) + ' in ' + jump.y + '.' : '');
+  }
+  draw();
+})();
+
+/* =================== YOUR CHRISTMAS =================== */
+(function(){
+  var ys = Object.keys(YT).map(Number).sort(function(a, b){ return a - b; });
+  var byPrice = ys.slice().sort(function(a, b){ return YT[a][0] - YT[b][0]; });
+  var inp = el('byear');
+  function draw(){
+    var y = parseInt(inp.value, 10), out = '';
+    if (isNaN(y)) { el('bout').innerHTML = ''; return; }
+    if (y < 1984) { el('bout').innerHTML = '<div class="callout center"><b>Born before the index.</b><br>PNC started counting in 1984. Your Christmas was off the books.</div>'; return; }
+    if (y > EDITION) { el('bout').innerHTML = '<div class="callout center"><b>Not born yet,</b> or the index is not out yet.</div>'; return; }
+    var v = YT[y], rank = byPrice.indexOf(y) + 1, n = ys.length;
+    var tier = rank <= 8 ? ['SCROOGE YEAR', 'One of the 8 cheapest Christmases in the table.'] : (rank > n - 8 ? ['SWAN-LEVEL YEAR', 'One of the 8 most expensive Christmases in the table.'] : ['COZY YEAR', 'Right in the middle of the table.']);
+    out += '<div class="center disp" style="font-size:34px;color:var(--pine2);line-height:1">' + tier[0] + '</div>';
+    out += '<div class="tot big" style="margin-top:10px"><span>' + y + '</span><span>' + money(v[0]) + '</span></div>';
+    out += '<div class="center"><span class="stamp">' + pct(v[1]) + ' VS THE YEAR BEFORE</span></div><hr class="rule">';
+    out += '<div class="line"><span class="nm">Rank, cheapest first</span><span class="dots"></span><span class="pr">' + rank + ' of ' + n + '</span></div>';
+    out += '<div class="line"><span class="nm">What True Love pays today</span><span class="dots"></span><span class="pr">' + money(YT[EDITION][0], 0) + '</span></div>';
+    out += '<div class="line"><span class="nm">Today vs your year</span><span class="dots"></span><span class="pr">' + (YT[EDITION][0] / v[0]).toFixed(1) + ' times</span></div>';
+    if (BIGMAC[y]) out += '<div class="line"><span class="nm">In Big Macs that year</span><span class="dots"></span><span class="pr">' + Math.round(v[0] / BIGMAC[y]).toLocaleString('en-US') + '</span></div>';
+    out += '<div class="callout">' + tier[1] + (YEAR_NOTES[y] ? '<br>' + YEAR_NOTES[y] : '') + '<br><span style="color:var(--dim);font-size:11px">Prices are not adjusted for inflation.</span></div>';
+    el('bout').innerHTML = out;
+  }
+  inp.addEventListener('input', draw); draw();
+
+  /* work it off */
+  var wi = el('wage'), chips = el('wagechips');
+  [['$7.25', 7.25], ['$15', 15], ['$25', 25], ['$50', 50]].forEach(function(c, i){
+    var b = document.createElement('button'); b.className = 'chip' + (i === 0 ? ' active' : ''); b.textContent = c[0];
+    b.addEventListener('click', function(){ wi.value = c[1]; chips.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('active'); }); b.classList.add('active'); wdraw(); });
+    chips.appendChild(b);
+  });
+  function fmtH(h){ return Math.round(h).toLocaleString('en-US'); }
+  function wdraw(){
+    var w = parseFloat(wi.value); if (!(w > 0)) { el('wout').innerHTML = ''; return; }
+    var hs = SET / w, ht = TRUE / w;
+    var h = '<div class="kpi-row"><div class="kpi"><div class="v">' + fmtH(hs) + ' h</div><div class="l">for the 12 gifts, one set (' + (hs / 2080).toFixed(1) + ' years full-time)</div></div><div class="kpi"><div class="v">' + fmtH(ht) + ' h</div><div class="l">for the whole song, 364 gifts (' + (ht / 2080).toFixed(1) + ' years full-time)</div></div></div>';
+    h += '<div class="line"><span class="nm">One gold ring</span><span class="dots"></span><span class="pr">' + fmtH(1649.90 / 5 / w) + ' hours</span></div>';
+    h += '<div class="line"><span class="nm">The seven swans</span><span class="dots"></span><span class="pr">' + fmtH(13125 / w) + ' hours</span></div>';
+    h += '<div class="line"><span class="nm">The eight maids, at your wage</span><span class="dots"></span><span class="pr">' + money(8 * w) + '</span></div>';
+    h += '<div class="callout">' + (Math.abs(w - 7.25) < 0.001 ? 'At the federal minimum wage, a maid-a-milking costs one hour of work. That is how PNC priced the eight maids ($58) until this year, when it switched to USDA wage growth: they now cost ' + money(GIFTS[7].price) + '.' : 'At the minimum wage the 8 maids cost $58 (PNC\'s old method). At your wage, 8 hours of the same work would cost ' + money(8 * w) + '.') + '</div>';
+    el('wout').innerHTML = h;
+  }
+  wi.addEventListener('input', function(){ chips.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('active'); }); wdraw(); }); wdraw();
+})();
+
+/* =================== BIG MAC =================== */
+(function(){
+  var y0 = 2000, y1 = EDITION, ys = []; for (var y = y0; y <= y1; y++) ys.push(y);
+  var pn = function(y){ return YT[y][0]; }, bm = function(y){ return BIGMAC[y]; };
+  /* chart A: indexed to 2000 = 100 */
+  var W = 360, H = 240, L = 40, R = 66, T = 16, B = 28;
+  function X(y){ return L + (y - y0) / (y1 - y0) * (W - L - R); }
+  var lo = 50, hi = 300;
+  function Y(v){ return H - B - (v - lo) / (hi - lo) * (H - B - T); }
+  var s = '';
+  [100,150,200,250,300].forEach(function(v){ s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="' + (v === 100 ? '#bdae92' : '#e6dec9') + '"/><text x="' + (L - 4) + '" y="' + (Y(v) + 3) + '" text-anchor="end" font-size="9" fill="#7b6e5e">' + v + '</text>'; });
+  var pI = ys.map(function(y){ return 100 * pn(y) / pn(y0); }), bI = ys.map(function(y){ return 100 * bm(y) / bm(y0); });
+  function path(a){ return a.map(function(v, i){ return (i ? 'L' : 'M') + X(ys[i]).toFixed(1) + ' ' + Y(v).toFixed(1); }).join(' '); }
+  s += '<path d="' + path(bI) + '" fill="none" stroke="#e0a826" stroke-width="3.5" stroke-linejoin="round"/>';
+  s += '<path d="' + path(pI) + '" fill="none" stroke="#1f6b4a" stroke-width="3" stroke-linejoin="round"/>';
+  var i20 = 2020 - y0;
+  s += '<path d="M ' + X(2019) + ' ' + Y(pI[i20 - 1]) + ' L ' + X(2020) + ' ' + Y(pI[i20]) + ' L ' + X(2021) + ' ' + Y(pI[i20 + 1]) + '" fill="none" stroke="#c8202f" stroke-width="3" stroke-dasharray="4 3"/>';
+  s += '<text x="' + (X(2020) - 4) + '" y="' + (Y(pI[i20]) + 13) + '" text-anchor="end" font-size="9" font-weight="700" fill="#c8202f">2020: no live acts</text>';
+  var eb = bI[bI.length - 1], ep = pI[pI.length - 1];
+  s += '<circle cx="' + X(y1) + '" cy="' + Y(eb) + '" r="4.5" fill="#e0a826" stroke="#2a2118" stroke-width="1.5"/><circle cx="' + X(y1) + '" cy="' + Y(ep) + '" r="4.5" fill="#1f6b4a" stroke="#2a2118" stroke-width="1.5"/>';
+  s += '<text x="' + (X(y1) + 7) + '" y="' + (Y(eb) + 4) + '" font-size="10" font-weight="700" fill="#2a2118">Big Mac</text><text x="' + (X(y1) + 7) + '" y="' + (Y(ep) + 4) + '" font-size="10" font-weight="700" fill="#2a2118">True Love</text>';
+  [2000,2005,2010,2015,2020,y1].forEach(function(y){ s += '<text x="' + X(y) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="10" fill="#2a2118">' + y + '</text>'; });
+  s += '<text x="' + L + '" y="12" font-size="9" fill="#7b6e5e">2000 = 100</text>';
+  el('bmsvg').innerHTML = s;
+  /* stats */
+  var pg = (pn(y1) / pn(y0) - 1) * 100, bg = (bm(y1) / bm(y0) - 1) * 100;
+  var skip = {2020:1, 2021:1}, dp = [], db = [];
+  ys.slice(1).forEach(function(y){ if (!skip[y]) { dp.push(y === EDITION ? YT[y][1] : (pn(y) / pn(y - 1) - 1) * 100); db.push((bm(y) / bm(y - 1) - 1) * 100); } });
+  function mean(a){ return a.reduce(function(x, y){ return x + y; }, 0) / a.length; }
+  function sd(a){ var m = mean(a); return Math.sqrt(a.reduce(function(x, y){ return x + (y - m) * (y - m); }, 0) / a.length); }
+  function pear(a, b){ var ma = mean(a), mb = mean(b), n = 0, da = 0, dbb = 0; for (var i = 0; i < a.length; i++){ n += (a[i] - ma) * (b[i] - mb); da += (a[i] - ma) * (a[i] - ma); dbb += (b[i] - mb) * (b[i] - mb); } return n / Math.sqrt(da * dbb); }
+  var r = pear(dp, db);
+  el('bmkpi').innerHTML =
+    '<div class="kpi"><div class="v">+' + pg.toFixed(0) + '%</div><div class="l">True Love\'s 12 gifts, ' + y0 + ' to ' + y1 + '</div></div>' +
+    '<div class="kpi"><div class="v">+' + bg.toFixed(0) + '%</div><div class="l">a Big Mac, same period</div></div>' +
+    '<div class="kpi"><div class="v">' + r.toFixed(2) + '</div><div class="l">correlation of yearly changes (' + dp.length + ' years, 2020-21 left out)</div></div>';
+  el('bmnote').innerHTML = '<b>A Big Mac inflated faster than True Love\'s whole list.</b> The two barely move together. The Big Mac is a metronome (its yearly change stays between ' + Math.min.apply(null, ys.slice(1).map(function(y){ return (bm(y) / bm(y - 1) - 1) * 100; })).toFixed(0) + '% and +' + Math.max.apply(null, ys.slice(1).map(function(y){ return (bm(y) / bm(y - 1) - 1) * 100; })).toFixed(0) + '%, typical swing ' + sd(db).toFixed(1) + ' points). True Love\'s list is a roller coaster (typical swing ' + sd(dp).toFixed(1) + ' points).';
+
+  /* chart B: Big Macs per list */
+  var mc = ys.map(function(y){ return pn(y) / bm(y); });
+  var s2 = '', L2 = 46, R2 = 26, lo2 = 7500, hi2 = 10000;
+  function X2(y){ return L2 + (y - y0) / (y1 - y0) * (W - L2 - R2); }
+  function Y2(v){ return 230 - 28 - (Math.max(lo2, Math.min(hi2, v)) - lo2) / (hi2 - lo2) * (230 - 28 - 16); }
+  [7500, 8000, 8500, 9000, 9500, 10000].forEach(function(v){ s2 += '<line x1="' + L2 + '" x2="' + (W - R2) + '" y1="' + Y2(v) + '" y2="' + Y2(v) + '" stroke="#e6dec9"/><text x="' + (L2 - 4) + '" y="' + (Y2(v) + 3) + '" text-anchor="end" font-size="9" fill="#7b6e5e">' + v.toLocaleString('en-US') + '</text>'; });
+  var d2 = ''; ys.forEach(function(y, i){ if (y === 2020) return; d2 += (d2 && ys[i - 1] !== 2020 ? 'L' : 'M') + X2(y).toFixed(1) + ' ' + Y2(mc[i]).toFixed(1) + ' '; });
+  s2 += '<path d="' + d2 + '" fill="none" stroke="#c8202f" stroke-width="3" stroke-linejoin="round"/>';
+  var nov = ys.filter(function(y){ return y !== 2020; });
+  var mn = nov.reduce(function(a, y){ return mc[y - y0] < mc[a - y0] ? y : a; }, nov[0]), mx = nov.reduce(function(a, y){ return mc[y - y0] > mc[a - y0] ? y : a; }, nov[0]);
+  [[mn, 'fewest'], [mx, 'most'], [y1, 'today']].forEach(function(p){ var v = mc[p[0] - y0]; s2 += '<circle cx="' + X2(p[0]) + '" cy="' + Y2(v) + '" r="4.5" fill="#c8202f" stroke="#2a2118" stroke-width="1.5"/><text x="' + X2(p[0]) + '" y="' + (Y2(v) + (p[1] === 'most' ? -9 : 15)) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#2a2118">' + Math.round(v).toLocaleString('en-US') + '</text>'; });
+  s2 += '<text x="' + (X2(2020)) + '" y="' + (Y2(lo2) - 6) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#c8202f">2020: ' + Math.round(mc[2020 - y0]).toLocaleString('en-US') + ' (off the chart)</text>';
+  [2000,2005,2010,2015,2020,y1].forEach(function(y){ s2 += '<text x="' + X2(y) + '" y="220" text-anchor="middle" font-size="10" fill="#2a2118">' + y + '</text>'; });
+  el('bmsvg2').innerHTML = s2;
+  el('bmnote2').innerHTML = '<b>In Big Macs, True Love got cheaper.</b> The 12 gifts cost ' + Math.round(mc[0]).toLocaleString('en-US') + ' Big Macs in ' + y0 + ' and ' + Math.round(mc[mc.length - 1]).toLocaleString('en-US') + ' in ' + y1 + ' (' + pct((mc[mc.length - 1] / mc[0] - 1) * 100) + '). The cheapest year, without the pandemic: ' + mn + ' (' + Math.round(mc[mn - y0]).toLocaleString('en-US') + ').';
+
+  /* gifts in Big Macs */
+  var b0 = bm(y1), list = GIFTS.slice().sort(function(a, b){ return b.price - a.price; }), mxv = list[0].price / b0;
+  el('bmbars').innerHTML = list.map(function(g){ var v = g.price / b0; return '<div class="barrow"><div class="top"><span>' + g.name + '</span><b>' + (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(1)) + ' Big Macs</b></div><div class="bar"><i style="width:' + Math.max(1.5, v / mxv * 100) + '%;background:#e0a826"></i></div></div>'; }).join('');
+  var maids = GIFTS[7].price / b0, ring = GIFTS[4].price / 5 / b0;
+  el('bmnote3').innerHTML = '<b>The stupid numbers</b> (at ' + money(b0) + ' a Big Mac): the eight maids-a-milking cost ' + maids.toFixed(0) + ' Big Macs, one gold ring costs ' + ring.toFixed(0) + ', and the whole song costs ' + Math.round(TRUE / b0).toLocaleString('en-US') + '. One hour of federal minimum wage buys ' + (7.25 / b0).toFixed(1) + ' Big Macs.';
+})();
+
+/* =================== 5. QUIZ =================== */
+(function(){
+  var QUIZ = [
+    {q:"Which gift costs the most (one set)?", o:["Seven Swans-a-Swimming","Ten Lords-a-Leaping","Nine Ladies Dancing","Five Gold Rings"], a:1},
+    {q:"What changed in 2026 about how PNC prices the eight maids?", o:["They are priced per cow","They are now priced with USDA wage growth","They were removed","They now work for free"], a:1},
+    {q:"Which gift rose the most in 2026?", o:["The Gold Rings","The Swans","The Drummers","The Pear Tree"], a:2},
+    {q:"How many birds do you get in the whole song?", o:["78","140","184","364"], a:2},
+    {q:"What does the whole song cost (364 gifts)?", o:["About $53K","About $110K","About $224K","About $2.2M"], a:2},
+    {q:"Which year had the biggest drop in the table?", o:["1988","1995","2002","2008"], a:1},
+    {q:"Since 2000, which inflated more: True Love's 12 gifts or the Big Mac?", o:["The 12 gifts","The Big Mac","Exactly the same","Nobody tracked it"], a:1}
+  ];
+  var st = {i:0, s:0}, body = el('quizBody');
+  function render(){
+    if (st.i >= QUIZ.length){
+      var name = st.s <= 3 ? 'SCROOGE' : (st.s <= 5 ? 'LAST-MINUTE SHOPPER' : 'TRUE LOVE');
+      var desc = st.s <= 3 ? 'Bah, humbug. The swans would have bankrupted you.' : (st.s <= 5 ? 'You made it to the drummers, mostly.' : 'You know every price. Please marry someone.');
+      body.innerHTML = '<div class="callout center"><div style="font-size:11px;color:var(--dim)">' + st.s + ' / ' + QUIZ.length + ' CORRECT</div><div class="disp" style="font-size:30px;color:var(--red)">' + name + '</div><div style="font-size:13px;margin-top:6px">' + desc + '</div></div><button class="action-btn" id="again">RETAKE</button>';
+      el('again').addEventListener('click', function(){ st = {i:0, s:0}; render(); }); return;
+    }
+    var it = QUIZ[st.i];
+    body.innerHTML = '<div style="font-size:11px;color:var(--dim);margin-bottom:6px">QUESTION ' + (st.i + 1) + ' OF ' + QUIZ.length + '</div><div style="font-weight:700;font-size:15px;margin-bottom:10px">' + it.q + '</div><div id="qo"></div>';
+    it.o.forEach(function(o, idx){
+      var b = document.createElement('button'); b.className = 'opt'; b.textContent = o;
+      b.addEventListener('click', function(){ if (idx === it.a) st.s++; st.i++; render(); });
+      el('qo').appendChild(b);
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>
