@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SILLY INDEX OLYMPICS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --navy:#0c1630; --navy2:#13244b; --card:#16275200; --panel:#162a57; --line:#2c4482; --txt:#f2efe6; --dim:#9fb0d6; --amber:#ffb703; --gold:#f4c430; --silver:#c7ced9; --bronze:#d58a45; --good:#3ddc84; --bad:#ff5d73; --blue:#5aa9ff; }
+  *{ box-sizing:border-box; }
+  html{ background:var(--navy); }
+  html,body{ margin:0; padding:0; }
+  body{ min-height:100vh; color:var(--txt); font-family:'DM Sans',sans-serif; padding-bottom:48px; -webkit-font-smoothing:antialiased;
+    background-color:var(--navy);
+    background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 46px),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 46px); }
+  .mono{ font-family:'DM Mono',monospace; }
+  .masthead{ max-width:720px; margin:0 auto; padding:20px 16px 4px; display:flex; gap:8px; align-items:flex-start; }
+  .masthead .mt{ flex:1; min-width:0; }
+  .kicker{ font-family:'DM Mono',monospace; font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:var(--amber); }
+  .masthead h1{ font-family:'Fredoka',sans-serif; font-weight:700; font-size:clamp(34px,10.5vw,58px); line-height:1; margin:8px 0 8px; text-transform:uppercase; letter-spacing:.5px;
+    background:linear-gradient(180deg,#ffe58a,#f4c430 55%,#c98d12); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; filter:drop-shadow(0 3px 0 rgba(0,0,0,.4)); }
+  .masthead .sub{ font-size:14px; line-height:1.45; color:#d8e2fa; max-width:520px; }
+  .mascot{ flex:0 0 clamp(100px,28vw,150px); margin-top:8px; animation:bob 2.8s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0) rotate(-2deg);} 50%{ transform:translateY(-6px) rotate(2deg);} }
+  @media (prefers-reduced-motion: reduce){ .mascot{ animation:none; } }
+  .rings{ max-width:720px; margin:10px auto 0; padding:0 16px; display:flex; gap:7px; }
+  .rings i{ flex:1; height:8px; border-radius:5px; }
+  .nav{ max-width:720px; margin:14px auto; display:flex; gap:7px; padding:0 16px; flex-wrap:wrap; }
+  .tab-btn{ font-family:'DM Sans',sans-serif; font-weight:700; font-size:13px; background:var(--navy2); color:var(--txt); border:2px solid var(--line); border-radius:999px; padding:7px 13px; cursor:pointer; }
+  .tab-btn.active{ background:var(--amber); color:#241a00; border-color:var(--amber); }
+  .panel{ display:none; max-width:720px; margin:0 auto; padding:0 16px; }
+  .panel.active{ display:block; }
+  .card{ background:var(--panel); border:2px solid var(--line); border-radius:14px; padding:16px 15px 18px; margin:0 0 16px; }
+  .card h2{ font-family:'Fredoka',sans-serif; font-weight:600; font-size:23px; margin:0 0 4px; color:#fff; }
+  .card .lead{ font-size:13.5px; line-height:1.5; color:#d8e2fa; margin:4px 0 10px; }
+  .card p{ font-size:13.5px; line-height:1.5; margin:8px 0; }
+  .src{ font-family:'DM Mono',monospace; font-size:10px; color:var(--dim); line-height:1.5; margin-top:10px; letter-spacing:.2px; }
+  .kpi-row{ display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+  .kpi{ flex:1; min-width:92px; border:2px solid var(--line); border-radius:10px; padding:8px 9px 7px; background:var(--navy); }
+  .kpi .v{ font-family:'DM Mono',monospace; font-weight:500; font-size:21px; line-height:1.05; color:var(--amber); }
+  .kpi .l{ font-size:10px; text-transform:uppercase; color:var(--dim); margin-top:4px; line-height:1.3; letter-spacing:.4px; }
+  .callout{ border:2px dashed var(--amber); border-radius:10px; padding:10px 12px; margin:12px 0; font-size:13px; line-height:1.5; background:rgba(255,183,3,.07); }
+  .seg{ display:flex; gap:6px; margin:10px 0; flex-wrap:wrap; }
+  .chip{ font-family:'DM Sans',sans-serif; font-weight:700; font-size:12px; background:var(--navy); color:var(--txt); border:2px solid var(--line); border-radius:999px; padding:6px 11px; cursor:pointer; }
+  .chip.active{ background:var(--txt); color:var(--navy); border-color:var(--txt); }
+  .action-btn{ font-family:'DM Sans',sans-serif; font-weight:700; font-size:14px; background:var(--amber); color:#241a00; border:0; border-radius:10px; padding:10px 16px; cursor:pointer; }
+  select{ font-family:'DM Sans',sans-serif; font-size:14px; font-weight:700; background:var(--navy); color:var(--txt); border:2px solid var(--line); border-radius:10px; padding:8px 10px; max-width:100%; }
+  /* leaderboard */
+  .lb{ margin:12px 0 4px; }
+  .lrow{ padding:11px 0; border-top:1px solid var(--line); }
+  .lrow:first-child{ border-top:0; }
+  .ltop{ display:flex; gap:10px; align-items:center; }
+  .medal{ flex:0 0 30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Fredoka',sans-serif; font-weight:700; font-size:15px; color:#241a00; border:2px solid rgba(0,0,0,.35); }
+  .lname{ flex:1; min-width:0; font-weight:700; font-size:14px; line-height:1.2; }
+  .lname small{ display:block; font-weight:400; font-size:11.5px; color:var(--dim); margin-top:2px; }
+  .lhit{ font-family:'DM Mono',monospace; font-size:19px; color:var(--txt); text-align:right; line-height:1.05; }
+  .lhit small{ display:block; font-size:10px; color:var(--dim); }
+  .track{ position:relative; height:16px; background:var(--navy); border:2px solid var(--line); border-radius:8px; margin:8px 0 3px; overflow:visible; }
+  .track .fill{ position:absolute; left:0; top:0; bottom:0; border-radius:6px; }
+  .track .tick{ position:absolute; top:-5px; bottom:-5px; width:2px; background:#fff; opacity:.9; }
+  .tag{ display:inline-block; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.5px; border-radius:6px; padding:2px 7px; margin-top:4px; border:1.5px solid; }
+  .v-bad{ color:var(--bad); border-color:var(--bad); } .v-mid{ color:var(--amber); border-color:var(--amber); } .v-good{ color:var(--good); border-color:var(--good); } .v-dim{ color:var(--dim); border-color:var(--dim); }
+  .legend{ display:flex; gap:12px; flex-wrap:wrap; font-size:11px; color:var(--dim); margin:6px 0 0; }
+  .legend b{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+  /* dots */
+  .dots{ display:grid; grid-template-columns:repeat(10,1fr); gap:5px; margin:10px 0; }
+  .dot{ aspect-ratio:1; border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'DM Mono',monospace; font-size:11px; font-weight:500; color:#06220f; cursor:pointer; border:2px solid transparent; }
+  .dot.hit{ background:var(--good); } .dot.miss{ background:var(--bad); color:#2a0008; } .dot.flat{ background:var(--silver); } .dot.sel{ border-color:#fff; }
+  .dot.pend{ background:transparent; border:2px dashed var(--amber); color:var(--amber); }
+  .detail{ min-height:42px; font-size:13px; line-height:1.45; background:var(--navy); border-radius:10px; padding:9px 11px; border:2px solid var(--line); }
+  table.t{ width:100%; border-collapse:collapse; font-size:12.5px; }
+  table.t th{ text-align:left; font-weight:700; color:var(--dim); font-size:10.5px; text-transform:uppercase; letter-spacing:.4px; padding:6px 4px; border-bottom:2px solid var(--line); }
+  table.t td{ padding:7px 4px; border-bottom:1px solid var(--line); font-family:'DM Mono',monospace; }
+  table.t td:first-child{ font-family:'DM Sans',sans-serif; font-weight:700; }
+  .pos{ color:var(--good); } .neg{ color:var(--bad); }
+  details summary{ font-size:12px; color:var(--dim); cursor:pointer; font-weight:700; }
+  details p{ font-size:12px; color:#c9d6f2; line-height:1.6; }
+  footer{ max-width:720px; margin:12px auto 0; padding:0 16px; font-size:10px; color:var(--dim); text-align:center; font-weight:700; font-family:'DM Mono',monospace; letter-spacing:.4px; }
+  svg.ch{ width:100%; height:auto; display:block; }
+  svg.ch text{ font-family:'DM Mono',monospace; }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="mt">
+    <div class="kicker">@dumbdashboards &middot; ep. 29</div>
+    <h1>Silly Index Olympics</h1>
+    <div class="sub">Super Bowl, January, May, the presidential cycle, a number on the calendar and a burger. We scored Wall Street's dumbest omens against 154 years of S&amp;P 500 data.</div>
+  </div>
+  <div class="mascot" id="mascot"></div>
+</div>
+<div class="rings"><i style="background:#5aa9ff"></i><i style="background:#f4c430"></i><i style="background:#e8e8e8"></i><i style="background:#3ddc84"></i><i style="background:#ff5d73"></i></div>
+
+<div class="nav">
+  <button class="tab-btn active" data-tab="score">Scoreboard</button>
+  <button class="tab-btn" data-tab="sb">Super Bowl</button>
+  <button class="tab-btn" data-tab="cal">Calendar</button>
+  <button class="tab-btn" data-tab="cyc">Cycles &amp; Digits</button>
+  <button class="tab-btn" data-tab="rec">Recessions</button>
+  <button class="tab-btn" data-tab="bm">Big Mac</button>
+  <button class="tab-btn" data-tab="lab">Omen Lab</button>
+</div>
+
+<!-- SCOREBOARD -->
+<div class="panel active" id="panel-score">
+  <div class="card">
+    <h2>The medal table</h2>
+    <div class="lead">Each omen makes a call. The white tick is the score of a lazy forecaster who always says "up" (or a coin, for omens that are not about up or down). <b>An omen has to beat the tick.</b></div>
+    <div class="kpi-row" id="kpiScore"></div>
+    <div class="lb" id="lb"></div>
+    <div class="legend"><span><b style="background:var(--amber)"></b>omen's hit rate</span><span><b style="background:#fff"></b>baseline to beat</span></div>
+    <div class="callout" id="scoreNote"></div>
+    <div class="src">S&amp;P 500 monthly averages from the Shiller dataset (github.com/datasets/s-and-p-500), 1871 to Nov 2026. A year's return is December average to December average, so it differs from calendar-year closing returns. Luck odds are exact binomial tests against the baseline, computed in this page.</div>
+  </div>
+</div>
+
+<!-- SUPER BOWL -->
+<div class="panel" id="panel-sb">
+  <div class="card">
+    <h2>The Super Bowl Indicator</h2>
+    <div class="lead">The rule: if a team from the old NFL (today's NFC) wins the Super Bowl, the S&amp;P 500 rises that year. If an AFC team wins, it falls. Pick how to count the old NFL teams that now play in the AFC.</div>
+    <div class="seg" id="sbSeg"></div>
+    <div class="kpi-row" id="kpiSb"></div>
+    <div class="dots" id="sbDots"></div>
+    <div class="detail" id="sbDetail">Tap a year.</div>
+    <div class="legend"><span><b style="background:var(--good)"></b>omen right</span><span><b style="background:var(--bad)"></b>omen wrong</span><span><b style="background:var(--silver)"></b>flat year</span></div>
+  </div>
+  <div class="card">
+    <h2>Running score</h2>
+    <div class="lead">Cumulative hit rate since 1967, against "always up".</div>
+    <div id="sbChart"></div>
+    <div class="legend"><span><b style="background:var(--amber)"></b>Super Bowl indicator</span><span><b style="background:#fff"></b>always up</span><span><b style="background:var(--blue)"></b>coin flip</span></div>
+    <div class="callout" id="sbNote"></div>
+  </div>
+  <div class="card">
+    <h2>Decade by decade</h2>
+    <div id="sbDec"></div>
+    <div class="src">Super Bowl winners: CBS Sports list through Super Bowl LX (Feb 2026, Seahawks 29-13 Patriots). Conferences as of each game; Jets and Chiefs in 1969 and 1970 count as AFL (AFC side). 2015 returns as +/-0.0% are counted as flat.</div>
+  </div>
+</div>
+
+<!-- CALENDAR -->
+<div class="panel" id="panel-cal">
+  <div class="card">
+    <h2>Which month is the lucky one?</h2>
+    <div class="lead">Average change of the S&amp;P 500 in each calendar month (average of daily closes, so months blur a little).</div>
+    <div class="seg" id="calSeg"></div>
+    <div id="monChart"></div>
+    <div class="callout" id="monNote"></div>
+  </div>
+  <div class="card">
+    <h2>The January Barometer</h2>
+    <div class="lead">"As January goes, so goes the year." We call it up if January's average beat December's.</div>
+    <div class="kpi-row" id="kpiJan"></div>
+    <table class="t" id="janTable"></table>
+    <div class="callout" id="janNote"></div>
+  </div>
+  <div class="card">
+    <h2>Sell in May and go away</h2>
+    <div class="lead">Stocks should do better from November to April than from May to October. How often did the winter half beat the summer half?</div>
+    <div class="kpi-row" id="kpiMay"></div>
+    <div id="mayChart"></div>
+    <div class="legend"><span><b style="background:var(--blue)"></b>Nov to Apr (winter)</span><span><b style="background:var(--amber)"></b>May to Oct (summer)</span></div>
+    <div class="callout" id="mayNote"></div>
+  </div>
+</div>
+
+<!-- CYCLES -->
+<div class="panel" id="panel-cyc">
+  <div class="card">
+    <h2>The presidential cycle</h2>
+    <div class="lead">Four-year term: year 1 right after the election, year 2 the midterm, year 3 the pre-election year, year 4 the election year.</div>
+    <div class="seg" id="cycSeg"></div>
+    <div id="cycChart"></div>
+    <div class="kpi-row" id="kpiCyc"></div>
+    <div class="callout" id="cycNote"></div>
+  </div>
+  <div class="card">
+    <h2>Does your year have a lucky number?</h2>
+    <div class="lead">Average S&amp;P 500 return by the last digit of the year.</div>
+    <div class="seg" id="digSeg"></div>
+    <div id="digChart"></div>
+    <div class="callout" id="digNote"></div>
+  </div>
+</div>
+
+<!-- RECESSIONS -->
+<div class="panel" id="panel-rec">
+  <div class="card">
+    <h2>The stock market as recession alarm</h2>
+    <div class="lead">Shaded bands are NBER recessions. The line is the S&amp;P 500 on a log scale.</div>
+    <div id="recChart"></div>
+    <div class="kpi-row" id="kpiRec"></div>
+    <div class="callout" id="recNote"></div>
+  </div>
+  <div class="card">
+    <h2>Recession by recession</h2>
+    <table class="t" id="recTable"></table>
+    <div class="src">Recession dates: NBER business cycle peaks and troughs, 1945 to 2020. Changes use monthly averages of the S&amp;P 500, nominal.</div>
+  </div>
+</div>
+
+<!-- BIG MAC -->
+<div class="panel" id="panel-bm">
+  <div class="card">
+    <h2>The burger beats the CPI</h2>
+    <div class="lead">US Big Mac price, consumer prices and the S&amp;P 500, all set to 100 at the first Big Mac reading in April 2000.</div>
+    <div class="kpi-row" id="kpiBm"></div>
+    <div id="bmChart"></div>
+    <div class="legend"><span><b style="background:var(--amber)"></b>Big Mac</span><span><b style="background:var(--blue)"></b>CPI</span><span><b style="background:var(--good)"></b>S&amp;P 500</span></div>
+    <div class="callout" id="bmNote"></div>
+    <div class="src">Big Mac: The Economist Big Mac Index (github.com/TheEconomist/big-mac-data), US price, last reading of each year. S&amp;P and CPI at the same month as each reading (Shiller dataset). Ratios are ours.</div>
+  </div>
+</div>
+
+<!-- LAB -->
+<div class="panel" id="panel-lab">
+  <div class="card">
+    <h2>Omen Lab</h2>
+    <div class="lead">Invent your own omen. Slice 154 years by any rule and see what the S&amp;P 500 did in those years.</div>
+    <div class="seg" id="labFam"></div>
+    <div style="margin:6px 0 10px"><select id="labVal"></select> <button class="action-btn" id="labRand">Surprise me</button></div>
+    <div class="kpi-row" id="kpiLab"></div>
+    <div class="detail" id="labRes"></div>
+  </div>
+  <div class="card">
+    <h2>Which Super Bowl winner is best for your portfolio?</h2>
+    <div class="lead">Average S&amp;P 500 return in the years each team won (teams with 3 or more wins, 1967 to 2025).</div>
+    <div id="teamChart"></div>
+    <div class="callout" id="labNote"></div>
+  </div>
+  <details style="margin-bottom:14px;">
+    <summary>Methodology and sources</summary>
+    <p>Data: S&amp;P 500 monthly averages and CPI from the Shiller dataset as republished at github.com/datasets/s-and-p-500 (1871 to Nov 2026); NBER recession dates; Super Bowl results from CBS Sports; The Economist Big Mac Index (US). A year's return is the December monthly average over the previous December's, so 154 full years run from 1872 to 2025. 2026 is incomplete and is shown only as "so far". "Always up" baseline = the share of up years in the same sample. Luck odds are one-sided binomial tests against that baseline. Permutation tests shuffle the real returns 5,000 times with a fixed seed. Limits: monthly averages smooth the January and May signals; omens are tested on the same history that inspired them; slicing a sample after seeing the data inflates results, which is the point of the Lab. This is not investment advice. The Hemline Index, the Lipstick Index and similar curiosities are not tested because we found no reliable public series.</p>
+  </details>
+  <footer>SILLY INDEX OLYMPICS &middot; @dumbdashboards &middot; DECEMBER 2026 &middot; NOT INVESTMENT ADVICE</footer>
+</div>
+
+<script>
+var INK = "#2b2118";
+
+/* Screeny drawn in its own 1080 box; screen = function returning svg for the screen area (x 310-770, y 350-710) */
+function screeny(screen){
+  var s = '';
+  s += '<ellipse cx="540" cy="905" rx="250" ry="32" fill="#000" opacity=".12"/>';
+  s += '<line x1="540" y1="300" x2="470" y2="195" stroke="' + INK + '" stroke-width="18" stroke-linecap="round"/>';
+  s += '<line x1="540" y1="300" x2="625" y2="185" stroke="' + INK + '" stroke-width="18" stroke-linecap="round"/>';
+  s += '<circle cx="470" cy="190" r="26" fill="#ff6fa5" stroke="' + INK + '" stroke-width="14"/><circle cx="628" cy="180" r="26" fill="#3fd0c9" stroke="' + INK + '" stroke-width="14"/>';
+  s += '<rect x="370" y="815" width="110" height="70" rx="30" fill="#fffaf0" stroke="' + INK + '" stroke-width="20"/>';
+  s += '<rect x="600" y="815" width="110" height="70" rx="30" fill="#fffaf0" stroke="' + INK + '" stroke-width="20"/>';
+  s += '<rect x="250" y="290" width="580" height="540" rx="110" fill="#fffaf0" stroke="' + INK + '" stroke-width="22"/>';
+  s += '<path d="M 300 770 Q 540 820 780 770" fill="none" stroke="#f1e6d2" stroke-width="22" stroke-linecap="round"/>';
+  s += '<rect x="310" y="350" width="460" height="360" rx="70" fill="#1f2a2a" stroke="' + INK + '" stroke-width="16"/>';
+  s += '<path d="M 350 390 Q 430 372 520 380" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="18" stroke-linecap="round"/>';
+  s += screen;
+  s += '<ellipse cx="285" cy="640" rx="26" ry="16" fill="#ff8fb3" opacity=".8"/><ellipse cx="795" cy="640" rx="26" ry="16" fill="#ff8fb3" opacity=".8"/>';
+  s += '<circle cx="380" cy="768" r="16" fill="#ffa24a" stroke="' + INK + '" stroke-width="10"/><circle cx="430" cy="768" r="16" fill="#7ad66f" stroke="' + INK + '" stroke-width="10"/>';
+  return s;
+}
+var G = "#7dff9b";
+function eyes(){ return '<rect x="410" y="440" width="56" height="70" rx="12" fill="' + G + '"/><rect x="614" y="440" width="56" height="70" rx="12" fill="' + G + '"/><rect x="418" y="448" width="18" height="18" rx="4" fill="#1f2a2a" opacity=".55"/><rect x="622" y="448" width="18" height="18" rx="4" fill="#1f2a2a" opacity=".55"/>'; }
+var SCREENS = {
+  hub: eyes() + '<path d="M 395 585 L 445 622 L 495 642 L 545 628 L 592 645 L 640 620 L 688 582" fill="none" stroke="' + G + '" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>',
+  movies: eyes() + '<path d="M 405 425 L 455 408 M 625 408 L 675 425" stroke="' + G + '" stroke-width="12" stroke-linecap="round"/>' +
+          '<path d="M 395 560 L 450 575 L 500 570 L 550 610 L 600 630 L 650 668 L 690 676" fill="none" stroke="#ff6f8f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="690" cy="676" r="12" fill="#ff6f8f"/>',
+  games: eyes() + '<rect x="400" y="585" width="280" height="62" rx="12" fill="none" stroke="' + G + '" stroke-width="10"/>' +
+          '<rect x="414" y="599" width="58" height="34" rx="5" fill="' + G + '"/><rect x="480" y="599" width="58" height="34" rx="5" fill="' + G + '"/><rect x="546" y="599" width="58" height="34" rx="5" fill="' + G + '"/><rect x="612" y="599" width="54" height="34" rx="5" fill="' + G + '" opacity=".22"/>',
+  sports: eyes() + '<path d="M 395 668 L 450 650 L 500 655 L 550 620 L 600 610 L 645 575" fill="none" stroke="#ffd84d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M 680 538 l 9 19 21 3 -15 15 4 21 -19 -10 -19 10 4 -21 -15 -15 21 -3 z" fill="#ffd84d"/>',
+  music: eyes() + '<rect x="402" y="610" width="34" height="50" rx="8" fill="' + G + '"/><rect x="452" y="580" width="34" height="80" rx="8" fill="#ff6fa5"/><rect x="502" y="560" width="34" height="100" rx="8" fill="' + G + '"/><rect x="552" y="590" width="34" height="70" rx="8" fill="#ffd84d"/><rect x="602" y="570" width="34" height="90" rx="8" fill="' + G + '"/><rect x="652" y="605" width="34" height="55" rx="8" fill="#3fd0c9"/>',
+  weird: '<path d="M 438 475 m -30 0 a 30 30 0 1 1 30 30 a 20 20 0 1 1 -20 -20 a 10 10 0 1 1 10 10" fill="none" stroke="' + G + '" stroke-width="10" stroke-linecap="round"/>' +
+         '<path d="M 642 475 m -30 0 a 30 30 0 1 1 30 30 a 20 20 0 1 1 -20 -20 a 10 10 0 1 1 10 10" fill="none" stroke="' + G + '" stroke-width="10" stroke-linecap="round"/>' +
+         '<ellipse cx="540" cy="620" rx="30" ry="36" fill="none" stroke="' + G + '" stroke-width="14"/>'
+};
+
+
+/* themed accessories, Screeny coordinates */
+var ACC = {
+  hub: '<circle cx="438" cy="475" r="66" fill="#ffffff" fill-opacity=".10" stroke="' + INK + '" stroke-width="16"/><circle cx="642" cy="475" r="66" fill="#ffffff" fill-opacity=".10" stroke="' + INK + '" stroke-width="16"/>' +
+       '<path d="M 504 470 Q 540 452 576 470" fill="none" stroke="' + INK + '" stroke-width="14" stroke-linecap="round"/>' +
+       '<line x1="372" y1="465" x2="312" y2="450" stroke="' + INK + '" stroke-width="12" stroke-linecap="round"/><line x1="708" y1="465" x2="768" y2="450" stroke="' + INK + '" stroke-width="12" stroke-linecap="round"/>',
+  sports: '<rect x="244" y="296" width="592" height="52" rx="22" fill="#ff6b6b" stroke="' + INK + '" stroke-width="14"/>' +
+          '<rect x="244" y="312" width="592" height="8" fill="#ffffff" opacity=".85"/><rect x="244" y="326" width="592" height="8" fill="#ffffff" opacity=".85"/>' +
+          '<path d="M 830 310 L 905 278 L 892 330 Z" fill="#ff6b6b" stroke="' + INK + '" stroke-width="12" stroke-linejoin="round"/><path d="M 830 334 L 900 360 L 870 392 Z" fill="#ff6b6b" stroke="' + INK + '" stroke-width="12" stroke-linejoin="round"/>' +
+          '<g transform="translate(790 868) scale(0.78)"><circle r="66" fill="#ffffff" stroke="' + INK + '" stroke-width="14"/><path d="M 0 -24 L 23 -7 L 14 20 L -14 20 L -23 -7 Z" fill="' + INK + '"/>' +
+          '<path d="M 0 -24 L 0 -60 M 23 -7 L 57 -18 M 14 20 L 35 50 M -14 20 L -35 50 M -23 -7 L -57 -18" stroke="' + INK + '" stroke-width="8" stroke-linecap="round"/></g>',
+  movies: '<rect x="372" y="428" width="140" height="96" rx="22" fill="#ff4d6d" fill-opacity=".85" stroke="' + INK + '" stroke-width="16"/>' +
+          '<rect x="568" y="428" width="140" height="96" rx="22" fill="#3fd0c9" fill-opacity=".85" stroke="' + INK + '" stroke-width="16"/>' +
+          '<path d="M 512 470 Q 540 452 568 470" fill="none" stroke="' + INK + '" stroke-width="14"/>' +
+          '<line x1="372" y1="456" x2="312" y2="440" stroke="' + INK + '" stroke-width="12" stroke-linecap="round"/><line x1="708" y1="456" x2="768" y2="440" stroke="' + INK + '" stroke-width="12" stroke-linecap="round"/>' +
+          '<g transform="translate(812 818) scale(0.8)"><circle cx="-40" cy="-78" r="30" fill="#fff4c9" stroke="' + INK + '" stroke-width="10"/><circle cx="0" cy="-92" r="32" fill="#fff4c9" stroke="' + INK + '" stroke-width="10"/><circle cx="40" cy="-78" r="30" fill="#fff4c9" stroke="' + INK + '" stroke-width="10"/>' +
+          '<path d="M -72 -66 L 72 -66 L 54 100 L -54 100 Z" fill="#ffffff" stroke="' + INK + '" stroke-width="14" stroke-linejoin="round"/>' +
+          '<path d="M -40 -66 L -30 100 M 0 -66 L 0 100 M 40 -66 L 30 100" stroke="#ff4d6d" stroke-width="18"/>' +
+          '<path d="M -72 -66 L 72 -66 L 54 100 L -54 100 Z" fill="none" stroke="' + INK + '" stroke-width="14" stroke-linejoin="round"/></g>',
+  games: '<g transform="translate(540 800)"><path d="M -170 -40 Q -170 -70 -130 -70 L 130 -70 Q 170 -70 170 -40 L 190 50 Q 200 100 150 100 Q 115 100 95 60 L -95 60 Q -115 100 -150 100 Q -200 100 -190 50 Z" fill="#c9b8ff" stroke="' + INK + '" stroke-width="16" stroke-linejoin="round"/>' +
+         '<rect x="-128" y="-30" width="20" height="60" rx="5" fill="' + INK + '"/><rect x="-148" y="-10" width="60" height="20" rx="5" fill="' + INK + '"/>' +
+         '<circle cx="105" cy="-18" r="15" fill="#ff6fa5" stroke="' + INK + '" stroke-width="7"/><circle cx="140" cy="8" r="15" fill="#7ad66f" stroke="' + INK + '" stroke-width="7"/><circle cx="70" cy="8" r="15" fill="#ffd84d" stroke="' + INK + '" stroke-width="7"/></g>' +
+         '<g transform="translate(790 190)" fill="#ff4d6d" stroke="' + INK + '" stroke-width="5"><rect x="0" y="0" width="22" height="22"/><rect x="22" y="-22" width="22" height="22"/><rect x="44" y="0" width="22" height="22"/><rect x="66" y="-22" width="22" height="22"/><rect x="88" y="0" width="22" height="22"/>' +
+         '<rect x="0" y="22" width="22" height="22"/><rect x="22" y="22" width="22" height="22"/><rect x="44" y="22" width="22" height="22"/><rect x="66" y="22" width="22" height="22"/><rect x="88" y="22" width="22" height="22"/>' +
+         '<rect x="22" y="44" width="22" height="22"/><rect x="44" y="44" width="22" height="22"/><rect x="66" y="44" width="22" height="22"/><rect x="44" y="66" width="22" height="22"/></g>',
+  music: '<path d="M 232 520 Q 232 210 540 210 Q 848 210 848 520" fill="none" stroke="' + INK + '" stroke-width="40" stroke-linecap="round"/>' +
+         '<path d="M 232 520 Q 232 210 540 210 Q 848 210 848 520" fill="none" stroke="#8ec5ff" stroke-width="18" stroke-linecap="round"/>' +
+         '<rect x="186" y="440" width="96" height="190" rx="40" fill="#8ec5ff" stroke="' + INK + '" stroke-width="16"/><rect x="798" y="440" width="96" height="190" rx="40" fill="#8ec5ff" stroke="' + INK + '" stroke-width="16"/>' +
+         '<g fill="' + INK + '" transform="translate(540 270) scale(0.86) translate(-540 -270)"><ellipse cx="150" cy="330" rx="26" ry="20"/><rect x="168" y="230" width="12" height="102"/><path d="M 168 230 q 40 10 46 50 q -16 -22 -46 -24 z"/>' +
+         '<ellipse cx="910" cy="300" rx="24" ry="18"/><ellipse cx="970" cy="282" rx="24" ry="18"/><rect x="926" y="200" width="11" height="100"/><rect x="984" y="182" width="11" height="100"/><path d="M 926 200 L 995 182 L 995 200 L 926 218 Z"/></g>',
+  weird: '<path d="M 400 312 L 430 290 L 455 312 L 482 286 L 510 310 L 540 284 L 570 310 L 598 286 L 625 312 L 652 290 L 680 312 L 560 110 Z" fill="#d6dbe2" stroke="' + INK + '" stroke-width="14" stroke-linejoin="round"/>' +
+         '<path d="M 470 270 L 548 140 M 600 270 L 570 160 M 520 230 L 590 230" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".8"/>' +
+         '<text x="190" y="300" font-family="Fredoka" font-weight="700" font-size="110" fill="' + INK + '">?</text><text x="860" y="420" font-family="Fredoka" font-weight="700" font-size="90" fill="' + INK + '" transform="rotate(14 880 390)">?</text>'
+};
+var CHEF = '<path d="M 400 300 L 400 240 Q 340 230 350 175 Q 362 120 425 135 Q 445 80 510 92 Q 545 60 590 92 Q 650 78 668 135 Q 735 122 735 180 Q 740 232 680 240 L 680 300 Z" fill="#ffffff" stroke="' + INK + '" stroke-width="16" stroke-linejoin="round"/>' +
+           '<path d="M 400 262 L 680 262" stroke="#f1e6d2" stroke-width="14"/>';
+
+
+
+
+
+var SP=[4.44,4.5,4.61,4.74,4.86,4.82,4.73,4.79,4.84,4.59,4.64,4.74,4.86,4.88,5.04,5.18,5.18,5.13,5.1,5.04,4.95,4.97,4.95,5.07,5.11,5.15,5.11,5.04,5.05,4.98,4.97,4.97,4.59,4.19,4.04,4.42,4.66,4.8,4.73,4.6,4.48,4.46,4.46,4.47,4.54,4.53,4.57,4.54,4.54,4.53,4.59,4.65,4.47,4.38,4.39,4.41,4.37,4.3,4.37,4.37,4.46,4.52,4.51,4.34,4.18,4.15,4.1,3.93,3.69,3.67,3.6,3.58,3.55,3.34,3.17,2.94,2.94,2.73,2.85,3.05,3.24,3.31,3.26,3.25,3.25,3.18,3.24,3.33,3.34,3.41,3.48,3.45,3.52,3.48,3.47,3.45,3.58,3.71,3.65,3.77,3.94,3.96,4.04,4.07,4.22,4.68,4.93,4.92,5.11,5.2,5.3,5.18,4.77,4.79,5.01,5.19,5.18,5.33,5.61,5.84,6.19,6.17,6.24,6.22,6.5,6.58,6.35,6.2,6.25,6.15,6.19,6.01,5.92,5.79,5.78,5.78,5.71,5.68,6.0,6.18,6.24,6.07,5.81,5.84,5.81,5.68,5.75,5.87,5.77,5.82,5.73,5.47,5.53,5.38,5.46,5.34,5.18,5.32,5.3,5.06,4.65,4.46,4.46,4.74,4.59,4.44,4.35,4.34,4.24,4.37,4.38,4.37,4.32,4.3,4.46,4.71,4.65,4.92,5.24,5.2,5.2,5.3,5.19,5.12,5.02,5.25,5.33,5.37,5.51,5.65,5.79,5.64,5.58,5.54,5.67,5.8,5.9,5.73,5.59,5.45,5.38,5.2,5.3,5.27,5.31,5.28,5.08,5.1,5.17,5.01,5.14,5.25,5.38,5.35,5.24,5.14,5.24,5.3,5.19,5.18,5.32,5.41,5.3,5.37,5.5,5.4,5.35,5.32,5.38,5.32,5.28,5.39,5.62,5.58,5.54,5.41,5.32,5.08,4.71,4.6,4.84,4.9,4.81,4.97,4.95,4.85,4.77,4.93,5.33,5.33,5.25,5.41,5.51,5.52,5.58,5.57,5.57,5.54,5.54,5.62,5.48,5.59,5.57,5.51,5.61,5.51,5.31,5.31,4.84,4.61,4.18,4.08,4.37,4.5,4.57,4.41,4.32,4.38,4.51,4.57,4.4,4.34,4.25,4.41,4.48,4.34,4.34,4.3,4.25,4.19,4.19,4.37,4.61,4.7,4.72,4.79,4.82,4.75,4.59,4.32,4.27,4.45,4.38,4.42,4.4,4.32,4.04,3.81,4.01,4.1,4.38,4.22,4.22,4.18,4.19,4.06,4.08,4.27,4.46,4.75,4.98,4.82,4.65,4.75,4.88,4.87,4.65,4.57,4.87,5.06,5.08,5.27,5.26,5.15,5.32,5.65,6.08,6.31,6.4,6.48,6.21,6.07,6.28,6.44,6.37,6.34,6.46,6.02,6.1,6.21,6.26,6.34,6.04,5.86,5.86,5.94,5.8,6.01,6.48,6.87,7.07,7.25,7.51,8.14,7.73,8.5,7.93,8.04,8.0,7.91,8.08,7.95,8.12,8.19,8.2,8.48,8.46,8.41,8.6,8.83,8.85,8.57,8.24,8.05,8.46,8.41,8.08,7.75,7.6,7.18,6.85,6.63,6.47,6.26,6.28,6.57,6.68,6.5,6.48,6.64,6.5,6.51,6.78,7.01,7.32,7.75,8.17,8.25,8.43,8.8,9.05,8.94,8.5,8.6,8.87,9.2,9.23,9.36,9.31,9.54,9.87,9.8,9.56,9.43,9.18,9.3,9.06,9.73,10.03,9.73,9.93,9.84,9.56,9.26,8.35,8.39,8.1,7.84,8.14,7.53,7.45,6.64,6.25,6.57,6.85,6.6,6.87,7.24,7.63,7.64,7.92,8.26,8.17,8.27,8.83,9.03,9.06,8.8,8.92,9.32,9.63,9.8,9.94,10.18,10.19,10.23,10.18,10.3,10.08,9.72,9.96,9.72,9.56,9.1,8.64,8.85,8.91,9.32,9.31,9.05,9.27,9.43,9.32,9.28,9.48,9.67,9.63,9.17,8.67,8.72,9.07,9.11,9.12,9.04,9.3,9.59,9.58,9.58,9.59,9.81,9.86,9.84,9.73,9.38,9.3,8.97,8.8,8.79,8.55,8.12,8.23,8.45,8.53,8.26,8.05,8.04,8.37,8.48,8.32,8.12,8.17,8.13,7.68,7.68,7.68,7.68,7.68,7.35,7.48,7.38,7.57,8.14,7.95,8.04,8.01,8.35,8.66,9.14,9.46,9.48,9.33,9.2,9.17,9.07,9.27,9.36,9.23,9.3,9.68,9.98,10.21,9.8,9.57,9.03,9.31,9.17,8.86,9.04,8.79,8.53,8.12,7.68,7.04,6.8,7.21,7.43,7.28,7.21,7.44,7.45,7.51,7.58,7.54,7.86,8.06,7.9,7.85,7.88,8.12,8.39,8.97,9.21,9.51,8.87,9.01,9.47,9.19,8.92,8.83,8.1,8.67,8.6,8.06,7.92,7.91,7.6,7.87,7.88,7.48,6.81,7.11,7.06,6.88,6.91,7.12,6.55,6.53,6.45,6.61,6.7,7.06,7.31,7.3,7.46,7.74,8.21,8.53,8.45,8.51,8.83,9.06,9.26,8.8,8.78,8.9,9.28,9.43,9.1,8.67,8.34,8.06,8.1,8.15,8.03,8.27,8.55,8.83,8.87,8.7,8.5,8.47,8.63,9.03,9.34,9.25,9.13,9.64,10.16,10.58,10.67,10.39,10.28,10.61,10.8,11.1,11.25,11.51,11.89,12.26,12.46,12.65,12.67,11.81,11.48,11.56,12.11,12.62,13.12,13.32,13.02,13.19,13.49,13.4,13.66,13.87,14.21,14.7,14.89,15.22,16.03,16.94,16.68,17.06,17.46,17.53,17.32,18.25,19.4,20.0,19.02,19.16,19.78,21.17,21.6,23.06,23.15,24.86,24.99,25.43,25.28,25.66,26.15,28.48,30.1,31.3,27.99,20.58,21.4,21.71,23.07,23.94,25.46,23.94,21.52,21.06,20.79,20.78,17.92,16.62,15.51,15.98,17.2,17.53,15.86,14.33,13.87,14.33,13.9,11.83,10.25,10.39,8.44,8.3,8.23,8.26,6.28,5.51,4.77,5.01,7.53,8.26,7.12,7.05,6.82,7.09,6.25,6.23,6.89,8.87,10.39,11.23,10.67,10.58,9.55,9.78,9.97,10.54,11.32,10.74,10.92,9.81,9.94,9.47,9.1,8.88,8.95,9.2,9.26,9.26,8.98,8.41,9.04,9.75,10.12,10.65,11.37,11.61,11.92,13.04,13.04,13.76,14.55,14.86,14.88,14.09,14.69,15.56,15.87,16.05,16.89,17.36,17.06,17.59,18.11,18.09,17.01,16.25,15.64,16.57,16.74,14.37,12.28,11.2,11.02,11.31,11.04,10.31,9.89,9.98,10.21,12.24,12.31,11.75,13.06,13.07,12.69,12.5,12.4,12.39,10.83,11.23,11.43,11.71,11.54,12.77,12.9,12.67,12.37,12.3,12.22,12.15,12.27,10.58,9.67,9.99,10.2,10.63,10.73,10.98,10.53,10.55,9.89,9.95,9.64,9.43,9.76,10.26,10.21,10.24,9.83,9.37,8.76,8.93,8.65,8.18,7.84,7.93,8.33,8.64,8.59,8.68,9.32,9.47,9.52,10.09,10.69,11.07,11.44,11.89,12.1,12.35,11.74,11.99,11.88,11.33,11.48,11.85,11.77,12.1,11.89,12.1,12.67,13.0,12.81,12.6,12.91,12.82,13.1,13.49,13.94,13.93,14.28,14.82,15.09,14.78,14.83,15.84,16.5,17.04,17.33,18.02,18.07,17.53,18.66,18.7,18.58,18.05,17.7,15.09,14.75,14.69,15.13,15.21,15.8,15.16,14.6,14.34,14.84,15.77,15.46,15.06,15.45,15.27,15.03,14.83,14.1,14.3,15.4,16.15,16.82,16.42,15.94,15.76,16.19,15.29,15.19,15.36,14.77,14.91,14.89,14.78,13.97,14.76,15.29,15.49,15.89,16.11,16.54,16.88,17.21,17.35,17.84,18.44,18.74,17.38,18.43,19.08,19.87,19.83,19.75,21.21,22.0,21.63,21.92,21.93,21.55,21.93,22.89,23.48,23.36,22.71,23.41,24.19,23.75,23.81,23.74,23.73,24.38,25.08,25.18,24.78,24.26,25.03,26.04,26.18,25.86,25.99,24.71,24.84,23.95,24.29,24.39,23.27,23.97,24.5,24.83,25.46,26.02,26.57,27.63,28.73,28.96,30.13,30.73,31.45,32.18,33.44,34.97,35.6,36.79,36.5,37.76,37.6,39.78,42.69,42.43,44.34,42.11,44.95,45.37,44.15,44.43,47.49,48.05,46.54,46.27,48.78,48.49,46.84,46.24,45.76,46.44,45.43,43.47,44.03,45.05,46.78,47.55,48.51,45.84,43.98,41.24,40.35,40.33,41.12,41.26,42.11,42.34,43.7,44.75,45.98,47.7,48.96,50.95,52.5,53.49,55.62,54.77,56.16,57.1,57.96,57.46,59.74,59.4,57.05,57.0,57.23,59.06,58.03,55.78,55.02,55.73,55.22,57.26,55.84,56.51,54.81,53.73,55.47,56.8,59.72,62.17,64.12,65.83,66.5,65.62,65.44,67.79,67.26,68.0,71.08,71.74,69.07,70.22,70.29,68.05,62.99,55.63,56.97,58.52,58.0,56.17,60.04,62.64,65.06,65.92,65.67,68.76,70.14,70.11,69.07,70.98,72.85,73.03,72.62,74.17,76.45,77.39,78.8,79.94,80.72,80.24,83.22,82.0,83.41,84.85,85.44,83.96,86.12,86.75,86.83,87.97,89.28,85.04,84.91,86.49,89.38,91.39,92.15,91.73,93.32,92.69,88.88,91.6,86.78,86.06,85.84,80.65,77.81,77.13,80.99,81.33,84.45,87.36,89.42,90.96,92.59,91.43,93.01,94.49,95.81,95.66,92.66,95.3,95.04,90.75,89.09,95.67,97.87,100.5,100.3,98.11,101.3,103.8,105.4,106.5,102.0,101.5,99.3,101.3,104.6,99.14,94.71,94.18,94.51,95.52,96.21,91.11,90.31,87.16,88.65,85.95,76.06,75.59,75.72,77.92,82.58,84.37,84.28,90.05,93.49,97.11,99.6,103.0,101.6,99.72,99.0,97.24,99.4,97.29,92.78,99.17,103.3,105.2,107.7,108.8,107.7,108.0,107.2,111.0,109.4,109.6,115.1,117.5,118.4,114.2,112.4,110.3,107.2,104.8,105.8,103.8,105.6,109.8,102.0,94.78,96.11,93.45,97.44,92.46,89.67,89.79,79.31,76.03,68.12,69.44,71.74,67.07,72.56,80.1,83.78,84.72,90.1,92.4,92.49,85.71,84.67,88.57,90.07,88.7,96.86,100.6,101.1,101.9,101.2,101.8,104.2,103.3,105.5,101.9,101.2,104.7,103.8,101.0,100.6,99.05,98.76,99.29,100.2,97.75,96.23,93.74,94.28,93.82,90.25,88.98,88.82,92.71,97.41,97.66,97.19,103.9,103.9,100.6,94.71,96.11,99.71,98.23,100.1,102.1,99.73,101.7,102.7,107.4,108.6,104.5,103.7,107.8,110.9,115.3,104.7,103.0,107.7,114.6,119.8,123.5,126.5,130.2,135.7,133.5,133.0,128.4,133.2,134.4,131.7,132.3,129.1,129.6,118.3,119.8,122.9,123.8,117.3,114.5,110.8,116.3,116.4,109.7,109.4,109.7,122.4,132.7,138.1,139.4,144.3,146.8,151.9,157.7,164.1,166.4,167.0,162.4,167.2,167.7,165.2,164.4,166.4,157.3,157.4,157.6,156.6,153.1,151.1,164.4,166.1,164.8,166.3,164.5,171.6,180.9,179.4,180.6,184.9,188.9,192.5,188.3,184.1,186.2,197.5,207.3,208.2,219.4,232.3,238.0,238.5,245.3,240.2,245.0,238.3,237.4,245.1,248.6,264.5,280.9,292.5,289.3,289.1,301.4,310.1,329.4,318.7,280.2,245.0,241.0,250.5,258.1,265.7,262.6,256.1,270.7,269.1,263.7,268.0,277.4,271.0,276.5,285.4,294.0,292.7,302.3,313.9,323.7,331.9,346.6,347.3,347.4,340.2,348.6,339.97,330.45,338.46,338.18,350.25,360.39,360.03,330.75,315.41,307.12,315.29,328.75,325.49,362.26,372.28,379.68,377.99,378.29,380.23,389.4,387.2,386.88,385.92,388.51,416.08,412.56,407.36,407.41,414.81,408.27,415.05,417.93,418.48,412.5,422.84,435.64,435.23,441.7,450.16,443.08,445.25,448.06,447.29,454.13,459.24,463.9,462.89,465.95,472.99,471.58,463.81,447.23,450.9,454.83,451.4,464.24,466.96,463.81,461.01,455.19,465.25,481.92,493.15,507.91,523.81,539.35,557.37,559.11,578.77,582.92,595.53,614.57,614.42,649.54,647.07,647.17,661.23,668.5,644.07,662.68,674.88,701.46,735.67,743.25,766.22,798.39,792.16,763.93,833.09,876.29,925.29,927.24,937.02,951.16,938.92,962.37,963.36,1023.74,1076.83,1112.2,1108.42,1108.39,1156.58,1074.62,1020.64,1032.47,1144.43,1190.05,1248.77,1246.58,1281.66,1334.76,1332.07,1322.55,1380.99,1327.49,1318.17,1300.01,1391.0,1428.68,1425.59,1388.87,1442.21,1461.36,1418.48,1461.96,1473.0,1485.46,1468.05,1390.14,1378.04,1330.93,1335.63,1305.75,1185.85,1189.84,1270.37,1238.71,1204.45,1178.5,1044.64,1076.59,1129.68,1144.93,1140.21,1100.67,1153.79,1111.93,1079.25,1014.02,903.59,912.55,867.81,854.63,909.93,899.18,895.84,837.03,846.63,890.03,935.96,988.0,992.54,989.53,1019.44,1038.73,1049.9,1080.64,1132.52,1143.36,1123.98,1133.36,1102.78,1132.76,1105.85,1088.94,1117.66,1117.21,1168.94,1199.21,1181.41,1199.63,1194.9,1164.43,1178.28,1202.25,1222.24,1224.27,1225.92,1191.96,1237.37,1262.07,1278.73,1276.65,1293.74,1302.17,1290.01,1253.17,1260.24,1287.15,1317.74,1363.38,1388.64,1416.42,1424.16,1444.8,1406.95,1463.64,1511.14,1514.19,1520.71,1454.62,1497.12,1539.66,1463.39,1479.22,1378.76,1354.87,1316.94,1370.47,1403.22,1341.25,1257.33,1281.47,1216.95,968.8,883.04,877.56,865.58,805.23,757.13,848.15,902.41,926.12,935.82,1009.73,1044.55,1067.66,1088.07,1110.38,1123.58,1089.16,1152.05,1197.32,1125.06,1083.36,1079.8,1087.28,1122.08,1171.58,1198.89,1241.53,1282.62,1321.12,1304.49,1331.51,1338.31,1287.29,1325.19,1185.31,1173.88,1207.22,1226.42,1243.32,1300.58,1352.49,1389.24,1386.43,1341.27,1323.48,1359.78,1403.45,1443.42,1437.82,1394.51,1422.29,1480.4,1512.31,1550.83,1570.7,1639.84,1618.77,1668.68,1670.09,1687.17,1720.03,1783.54,1807.78,1822.36,1817.04,1863.52,1864.26,1889.77,1947.09,1973.1,1961.53,1993.23,1937.27,2044.57,2054.27,2028.18,2082.2,2079.99,2094.86,2111.94,2099.29,2094.14,2039.87,1944.41,2024.81,2080.62,2054.08,1918.6,1904.42,2021.95,2075.54,2065.55,2083.89,2148.9,2170.95,2157.69,2143.02,2164.99,2246.63,2275.12,2329.91,2366.82,2359.31,2395.35,2433.99,2454.1,2456.22,2492.84,2557.0,2593.61,2664.34,2789.8,2705.16,2702.77,2653.63,2701.49,2754.35,2793.64,2857.82,2901.5,2785.46,2723.23,2567.31,2607.39,2754.86,2803.98,2903.8,2854.71,2890.17,2996.11,2897.5,2982.16,2977.68,3104.9,3176.75,3278.2,3277.31,2652.39,2761.98,2919.61,3104.66,3207.62,3391.71,3365.52,3418.7,3548.99,3695.31,3793.75,3883.43,3910.51,4141.18,4167.85,4238.49,4363.71,4454.21,4445.54,4460.71,4667.39,4674.77,4573.82,4435.98,4391.27,4391.3,4040.36,3898.95,3911.73,4158.56,3850.52,3726.05,3917.49,3912.38,3960.66,4079.68,3968.56,4121.47,4146.17,4345.37,4508.08,4457.36,4409.09,4269.4,4460.06,4685.05,4815.61,5011.96,5170.57,5112.49,5235.23,5415.14,5538.0,5478.21,5621.26,5792.32,5929.92,6010.91,5979.52,6038.69,5683.98,5369.5,5810.92,6029.95,6296.5,6408.95,6584.02,6735.69,6740.89,6853.03,6929.12,6893.81,6654.42,6957.01,7412.55,7450.03,7481.34,7711.32,7669.41,7726.69,7619.38];
+var CPI=[168.8,169.8,171.2,171.3,171.5,172.4,172.8,172.8,173.7,174.0,174.1,174.0,175.1,175.8,176.2,176.9,177.7,178.0,177.5,177.5,178.3,177.7,177.4,176.7,177.1,177.8,178.8,179.8,179.8,179.9,180.1,180.7,181.0,181.3,181.3,180.9,181.7,183.1,184.2,183.8,183.5,183.7,183.9,184.6,185.2,185.0,184.5,184.3,185.2,186.2,187.4,188.0,189.1,189.7,189.4,189.5,189.9,190.9,191.0,190.3,190.7,191.8,193.3,194.6,194.4,194.5,195.4,196.4,198.8,199.2,197.6,196.8,198.3,198.7,199.8,201.5,202.5,202.9,203.5,203.9,202.9,201.8,201.5,201.8,202.42,203.5,205.35,206.69,207.95,208.35,208.3,207.92,208.49,208.94,210.18,210.04,211.08,211.69,213.53,214.82,216.63,218.81,219.96,219.09,218.78,216.57,212.43,210.23,211.14,212.19,212.71,213.24,213.86,215.69,215.35,215.83,215.97,216.18,216.33,215.95,216.69,216.74,217.63,218.01,218.18,217.97,218.01,218.31,218.44,218.71,218.8,219.18,220.22,221.31,223.47,224.91,225.96,225.72,225.92,226.54,226.89,226.42,226.23,225.67,226.66,227.66,229.39,230.09,229.81,229.48,229.1,230.38,231.41,231.32,230.22,229.6,230.28,232.17,232.77,232.53,232.94,233.5,233.6,233.88,234.15,233.55,233.07,233.05,233.92,234.78,236.29,237.07,237.9,238.34,238.25,237.85,238.03,237.43,236.15,234.81,233.71,234.72,236.12,236.6,237.81,238.64,238.65,238.32,237.94,237.84,237.34,236.53,236.92,237.11,238.13,239.26,240.23,241.02,240.63,240.85,241.43,241.73,241.35,241.43,242.84,243.6,243.8,244.52,244.73,244.96,244.79,245.52,246.82,246.66,246.67,246.52,247.87,248.99,249.55,250.55,251.59,251.99,252.01,252.15,252.44,252.88,252.04,251.23,251.71,252.78,254.2,255.55,256.09,256.14,256.57,256.56,256.76,257.35,257.21,256.97,257.97,258.68,258.12,256.39,256.39,257.8,259.1,259.92,260.28,260.39,260.23,260.47,261.58,263.01,264.88,267.05,269.19,271.7,273.0,273.57,274.31,276.59,277.95,278.8,281.15,283.72,287.5,289.11,292.3,296.31,296.28,296.17,296.81,298.01,297.71,296.8,299.17,300.84,301.84,303.36,304.13,305.11,305.69,307.03,307.79,307.67,307.05,306.75,308.42,310.33,312.33,313.55,314.07,314.18,314.54,314.8,315.3,315.66,315.49,315.61,317.67,319.08,319.8,320.8,321.46,322.56,323.05,323.98,324.8,325.21,324.12,324.05,325.25,326.79,330.21,333.02,335.12,333.95,333.92,334.98,337.51,338.78,339.41];
+var BM=[[2000,4,2.24],[2001,4,2.24],[2002,4,2.35],[2003,4,2.46],[2004,5,2.47],[2005,6,2.58],[2006,5,2.78],[2007,6,3.0],[2008,6,3.21],[2009,7,3.43],[2010,7,3.53],[2011,7,3.64],[2012,7,3.96],[2013,7,4.18],[2014,7,4.29],[2015,7,4.29],[2016,7,4.5],[2017,7,4.5],[2018,7,4.62],[2019,7,4.71],[2020,7,4.82],[2021,7,4.93],[2022,7,5.15],[2023,7,5.58],[2024,7,5.69],[2025,7,6.01],[2026,7,6.22]];
+var SBW={"2026":"Seahawks","2025":"Eagles","2024":"Chiefs","2023":"Chiefs","2022":"Rams","2021":"Buccaneers","2020":"Chiefs","2019":"Patriots","2018":"Eagles","2017":"Patriots","2016":"Broncos","2015":"Patriots","2014":"Seahawks","2013":"Ravens","2012":"Giants","2011":"Packers","2010":"Saints","2009":"Steelers","2008":"Giants","2007":"Colts","2006":"Steelers","2005":"Patriots","2004":"Patriots","2003":"Buccaneers","2002":"Patriots","2001":"Ravens","2000":"Rams","1999":"Broncos","1998":"Broncos","1997":"Packers","1996":"Cowboys","1995":"49ers","1994":"Cowboys","1993":"Cowboys","1992":"Washington","1991":"Giants","1990":"49ers","1989":"49ers","1988":"Washington","1987":"Giants","1986":"Bears","1985":"49ers","1984":"Raiders","1983":"Washington","1982":"49ers","1981":"Raiders","1980":"Steelers","1979":"Steelers","1978":"Cowboys","1977":"Raiders","1976":"Steelers","1975":"Steelers","1974":"Dolphins","1973":"Dolphins","1972":"Cowboys","1971":"Colts","1970":"Chiefs","1969":"Jets","1968":"Packers","1967":"Packers"};
+var REC=[[1945,2,1945,10],[1948,11,1949,10],[1953,7,1954,5],[1957,8,1958,4],[1960,4,1961,2],[1969,12,1970,11],[1973,11,1975,3],[1980,1,1980,7],[1981,7,1982,11],[1990,7,1991,3],[2001,3,2001,11],[2007,12,2009,6],[2020,2,2020,4]];
+
+
+/* =================== HELPERS =================== */
+function el(id){ return document.getElementById(id); }
+function px(y,m){ return SP[(y-1871)*12+m-1]; }
+function cpi(y,m){ return CPI[(y-2000)*12+m-1]; }
+function ret(y){ return px(y,12)/px(y-1,12)-1; }
+function mean(a){ var s=0; for(var i=0;i<a.length;i++) s+=a[i]; return a.length? s/a.length : 0; }
+function median(a){ var b=a.slice().sort(function(x,y){return x-y;}), n=b.length; return n%2? b[(n-1)/2] : (b[n/2-1]+b[n/2])/2; }
+function pc(x,d){ return (x*100).toFixed(d==null?1:d)+'%'; }
+function spc(x,d){ return (x>=0?'+':'')+(x*100).toFixed(d==null?1:d)+'%'; }
+function cls(x){ return x>=0?'pos':'neg'; }
+var LF=[0]; for(var i=1;i<400;i++) LF[i]=LF[i-1]+Math.log(i);
+function binTail(n,k,p){ var s=0; for(var i=k;i<=n;i++) s+=Math.exp(LF[n]-LF[i]-LF[n-i]+i*Math.log(p)+(n-i)*Math.log(1-p)); return Math.min(1,s); }
+function rng(seed){ var a=seed>>>0; return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function oddsTxt(p){ if(p<0.001) return 'under 1 in 1,000'; if(p>=0.5) return 'about '+Math.round(p*100)+' in 100'; return '1 in '+Math.round(1/p); }
+function svg(w,h,inner,label){ return '<svg class="ch" viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+label+'">'+inner+'</svg>'; }
+
+var ALLY=[]; for(var y=1872;y<=2025;y++) ALLY.push(y);
+var R={}; ALLY.forEach(function(y){ R[y]=ret(y); });
+function up(y){ return R[y]>0; }
+function termYear(y){ return ((y-1)%4)+1; }
+var UPSHARE=mean(ALLY.map(function(y){return up(y)?1:0;}));
+
+/* Super Bowl */
+var CONF={}; 'Packers Cowboys Washington 49ers Giants Bears Rams Buccaneers Eagles Saints Seahawks Panthers Falcons Cardinals Vikings'.split(' ').forEach(function(t){CONF[t]='NFC';});
+'Chiefs Raiders Steelers Dolphins Patriots Colts Broncos Bengals Bills Ravens Titans Jets'.split(' ').forEach(function(t){CONF[t]='AFC';});
+var OLDNFL={Steelers:1,Colts:1};
+function sbConf(y,t,lenient){ if(y===1969||y===1970) return 'AFC'; if(lenient && OLDNFL[t]) return 'NFC'; return CONF[t]; }
+var SBY=[]; for(var y=1967;y<=2025;y++) SBY.push(y);
+function sbCalls(lenient){ return SBY.map(function(y){ var c=sbConf(y,SBW[y],lenient); var r=R[y]; return {y:y,t:SBW[y],c:c,call:c==='NFC',r:r,hit:(c==='NFC')===(r>0)}; }); }
+
+/* omens for the scoreboard */
+function buildOmens(){
+  var O=[];
+  var s1=sbCalls(false), s2=sbCalls(true), bs=mean(SBY.map(function(y){return up(y)?1:0;}));
+  O.push({k:'sb1',name:'Super Bowl Indicator',sub:'strict conference, 1967 to 2025',hits:s1.filter(function(x){return x.hit;}).length,n:s1.length,base:bs,coin:false});
+  O.push({k:'sb2',name:'Super Bowl Indicator, old-NFL rule',sub:'Steelers and Colts count as NFC',hits:s2.filter(function(x){return x.hit;}).length,n:s2.length,base:bs,coin:false});
+  var jh=0; ALLY.forEach(function(y){ var j=px(y,1)>px(y-1,12); if(j===up(y)) jh++; });
+  O.push({k:'jan',name:'January Barometer',sub:'January up means year up, 1872 to 2025',hits:jh,n:ALLY.length,base:UPSHARE,coin:false});
+  var wh=0; ALLY.forEach(function(y){ var w=px(y+1,4)/px(y,11)-1, s=px(y,10)/px(y,5)-1; if(w>s) wh++; });
+  O.push({k:'may',name:'Sell in May',sub:'winter half beats summer half, 1872 to 2025',hits:wh,n:ALLY.length,base:0.5,coin:true});
+  var p3=ALLY.filter(function(y){return termYear(y)===3;});
+  O.push({k:'pre',name:'Pre-election year is a winner',sub:'term year 3 is up, 1872 to 2025',hits:p3.filter(up).length,n:p3.length,base:UPSHARE,coin:false});
+  var d5=ALLY.filter(function(y){return y%10===5;});
+  O.push({k:'d5',name:'Years ending in 5',sub:'up in years ending in 5, 1872 to 2025',hits:d5.filter(up).length,n:d5.length,base:UPSHARE,coin:false});
+  O.forEach(function(o){ o.rate=o.hits/o.n; o.edge=o.rate-o.base; o.p=binTail(o.n,o.hits,o.base); });
+  return O;
+}
+function verdict(o){
+  if(o.edge<=0.0001) return o.coin? ['NO BETTER THAN A COIN','v-bad'] : ['LOSES TO "ALWAYS UP"','v-bad'];
+  if(o.p<0.01) return ['BEATS LUCK','v-good'];
+  if(o.p<0.10) return ['MAYBE, SMALL SAMPLE','v-mid'];
+  return ['NOISE','v-dim'];
+}
+
+/* =================== TABS =================== */
+document.querySelectorAll('.tab-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tab-btn').forEach(function(x){x.classList.remove('active');});
+    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active');});
+    b.classList.add('active'); el('panel-'+b.dataset.tab).classList.add('active');
+  });
+});
+function segs(id,opts,cur,fn){
+  var c=el(id); c.innerHTML='';
+  opts.forEach(function(o){ var b=document.createElement('button'); b.className='chip'+(o[0]===cur?' active':''); b.textContent=o[1]; b.onclick=function(){ fn(o[0]); segs(id,opts,o[0],fn); }; c.appendChild(b); });
+}
+
+/* =================== CHART PRIMITIVES =================== */
+function vbars(items,o){
+  o=o||{}; var W=360,H=o.h||200,L=8,Rr=8,T=22,B=o.two?40:26, n=items.length, bw=(W-L-Rr)/n;
+  var vs=items.map(function(i){return i.v;}); var mx=Math.max.apply(null,vs.concat([0])), mn=Math.min.apply(null,vs.concat([0]));
+  if(mx===mn) mx=mn+1; var pad=(mx-mn)*0.06; mx+=pad; if(mn<0) mn-=pad;
+  function Y(v){ return T+(H-T-B)*(mx-v)/(mx-mn); }
+  var s='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#5f78b8" stroke-width="1.5"/>';
+  if(o.ref!=null) s+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(o.ref)+'" y2="'+Y(o.ref)+'" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 3"/><text x="'+(W-Rr)+'" y="'+(Y(o.ref)-4)+'" text-anchor="end" font-size="9" fill="#fff">'+(o.refLabel||'')+'</text>';
+  items.forEach(function(it,i){
+    var x=L+i*bw+bw*0.14, w=bw*0.72, y0=Y(0), y1=Y(it.v), top=Math.min(y0,y1), h=Math.max(1.5,Math.abs(y1-y0));
+    s+='<rect x="'+x+'" y="'+top+'" width="'+w+'" height="'+h+'" rx="3" fill="'+(it.c||'#ffb703')+'"/>';
+    var ty= it.v>=0? top-4 : top+h+10;
+    s+='<text x="'+(x+w/2)+'" y="'+ty+'" text-anchor="middle" font-size="'+(n>10?8.5:10)+'" fill="#f2efe6">'+(o.fmt?o.fmt(it.v):it.v)+'</text>';
+    s+='<text x="'+(x+w/2)+'" y="'+(H-(o.two?24:10))+'" text-anchor="middle" font-size="'+(n>10?9:10)+'" fill="#9fb0d6">'+it.l+'</text>';
+    if(o.two&&it.s) s+='<text x="'+(x+w/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="8.5" fill="#9fb0d6">'+it.s+'</text>';
+  });
+  return svg(W,H,s,o.label||'bar chart');
+}
+function lineChart(o){
+  var W=360,H=o.h||230,L=40,Rr=12,T=12,B=26;
+  function X(x){ return L+(W-L-Rr)*(x-o.x0)/(o.x1-o.x0); }
+  function Y(y){ if(o.log) return T+(H-T-B)*(Math.log(o.y1)-Math.log(y))/(Math.log(o.y1)-Math.log(o.y0)); return T+(H-T-B)*(o.y1-y)/(o.y1-o.y0); }
+  var s='';
+  (o.bands||[]).forEach(function(b){ s+='<rect x="'+X(b[0])+'" y="'+T+'" width="'+Math.max(1.5,X(b[1])-X(b[0]))+'" height="'+(H-T-B)+'" fill="#ff5d73" opacity=".22"/>'; });
+  (o.yt||[]).forEach(function(t){ s+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(t[0])+'" y2="'+Y(t[0])+'" stroke="#2c4482" stroke-width="1"/><text x="'+(L-5)+'" y="'+(Y(t[0])+3)+'" text-anchor="end" font-size="9" fill="#9fb0d6">'+t[1]+'</text>'; });
+  (o.xt||[]).forEach(function(t){ s+='<text x="'+X(t[0])+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="#9fb0d6">'+t[1]+'</text>'; });
+  o.series.forEach(function(se){
+    var d=''; se.pts.forEach(function(p,i){ d+=(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)+' '; });
+    s+='<path d="'+d+'" fill="none" stroke="'+se.c+'" stroke-width="'+(se.w||2)+'" '+(se.dash?'stroke-dasharray="'+se.dash+'" ':'')+'stroke-linejoin="round" stroke-linecap="round"/>';
+    if(se.end){ var p=se.pts[se.pts.length-1]; s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="3.5" fill="'+se.c+'"/><text x="'+(X(p[0])-6)+'" y="'+(Y(p[1])-7)+'" text-anchor="end" font-size="10" fill="'+se.c+'">'+se.end+'</text>'; }
+  });
+  return svg(W,H,s,o.label||'line chart');
+}
+
+/* =================== MASCOT =================== */
+(function(){
+  var medal='<g transform="translate(300 868)"><path d="M -34 -66 L -8 -10 L 14 -10 L 40 -66 Z" fill="#ff5d73" stroke="'+INK+'" stroke-width="10" stroke-linejoin="round"/><circle r="50" fill="#f4c430" stroke="'+INK+'" stroke-width="14"/><text y="17" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="52" fill="'+INK+'">1</text></g>';
+  el('mascot').innerHTML='<svg viewBox="130 90 820 840" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Screeny, the dumbdashboards mascot, with a headband and a gold medal">'+screeny(SCREENS.sports)+ACC.sports+medal+'</svg>';
+})();
+
+/* =================== SCOREBOARD =================== */
+(function(){
+  var O=buildOmens(); var sorted=O.slice().sort(function(a,b){return b.edge-a.edge;});
+  var medals=['#f4c430','#c7ced9','#d58a45'];
+  var beat=O.filter(function(o){return o.edge>0;}).length, luck=O.filter(function(o){return o.edge>0&&o.p<0.01;}).length;
+  el('kpiScore').innerHTML='<div class="kpi"><div class="v">154</div><div class="l">years of S&amp;P 500 (1872-2025)</div></div><div class="kpi"><div class="v">'+pc(UPSHARE,0)+'</div><div class="l">of all years end up</div></div><div class="kpi"><div class="v">'+beat+' of '+O.length+'</div><div class="l">omens beat their baseline</div></div><div class="kpi"><div class="v">'+luck+'</div><div class="l">omens that beat luck at 1%</div></div>';
+  var h='';
+  sorted.forEach(function(o,i){
+    var v=verdict(o), c=i<3?medals[i]:'#2c4482';
+    h+='<div class="lrow"><div class="ltop"><div class="medal" style="background:'+c+';color:'+(i<3?'#241a00':'#9fb0d6')+'">'+(i+1)+'</div><div class="lname">'+o.name+'<small>'+o.sub+'</small></div><div class="lhit">'+pc(o.rate,0)+'<small>'+o.hits+' of '+o.n+'</small></div></div>'+
+       '<div class="track"><div class="fill" style="width:'+(o.rate*100)+'%;background:'+(o.edge>0?'var(--amber)':'var(--bad)')+'"></div><div class="tick" style="left:'+(o.base*100)+'%"></div></div>'+
+       '<div style="font-size:11.5px;color:var(--dim)">baseline '+pc(o.base,0)+(o.coin?' (a coin)':' (always up)')+' &middot; edge <b class="'+cls(o.edge)+'">'+(o.edge>=0?'+':'')+(o.edge*100).toFixed(1)+' pts</b>'+(o.edge>0?' &middot; chance of this by luck: '+oddsTxt(o.p):'')+'</div>'+
+       '<span class="tag '+v[1]+'">'+v[0]+'</span></div>';
+  });
+  el('lb').innerHTML=h;
+  var sb1=O.filter(function(o){return o.k==='sb1';})[0], sb2=O.filter(function(o){return o.k==='sb2';})[0], d5=O.filter(function(o){return o.k==='d5';})[0];
+  var last=sorted[sorted.length-1];
+  el('scoreNote').innerHTML='<b>'+sorted[0].name+'</b> takes gold, but with only '+sorted[0].n+' observations it is a "maybe", not a proof. The famous Super Bowl omen scores '+pc(sb1.rate,0)+' under the strict rule and '+pc(sb2.rate,0)+' with the old-NFL rule, while the market simply rises '+pc(sb1.base,0)+' of those years. <b>'+last.name+'</b> finishes last. The market goes up two years in three, so "up" is an easy call.';
+})();
+
+/* =================== SUPER BOWL =================== */
+var sbMode='str';
+function renderSb(){
+  var len=sbMode==='len', calls=sbCalls(len);
+  var hits=calls.filter(function(x){return x.hit;}).length, n=calls.length, base=mean(calls.map(function(x){return x.r>0?1:0;}));
+  var y2k=calls.filter(function(x){return x.y>=2000;}), h2k=y2k.filter(function(x){return x.hit;}).length;
+  el('kpiSb').innerHTML='<div class="kpi"><div class="v">'+hits+'/'+n+'</div><div class="l">right since 1967 ('+pc(hits/n,0)+')</div></div><div class="kpi"><div class="v">'+pc(base,0)+'</div><div class="l">always-up score, same years</div></div><div class="kpi"><div class="v">'+h2k+'/'+y2k.length+'</div><div class="l">right since 2000 ('+pc(h2k/y2k.length,0)+')</div></div>';
+  var d='';
+  calls.forEach(function(x){ var f=Math.abs(x.r)<0.0005; d+='<div class="dot '+(f?'flat':(x.hit?'hit':'miss'))+'" data-y="'+x.y+'">'+String(x.y).slice(2)+'</div>'; });
+  d+='<div class="dot pend" data-y="2026">26</div>';
+  el('sbDots').innerHTML=d;
+  function show(y){
+    if(y===2026){ var so=px(2026,11)/px(2025,12)-1; el('sbDetail').innerHTML='<b>2026</b> &middot; Seahawks (NFC) beat the Patriots. The omen says <b>up</b>. So far (Nov average vs Dec 2025 average): <b class="'+cls(so)+'">'+spc(so)+'</b>. The year is not over, so it is not scored.'; return; }
+    var x=calls.filter(function(c){return c.y===y;})[0];
+    el('sbDetail').innerHTML='<b>'+x.y+'</b> &middot; '+x.t+' ('+x.c+'). Omen says <b>'+(x.call?'up':'down')+'</b>. S&amp;P 500: <b class="'+cls(x.r)+'">'+spc(x.r)+'</b> &middot; '+(Math.abs(x.r)<0.0005?'flat':(x.hit?'omen right':'omen wrong'));
+  }
+  el('sbDots').querySelectorAll('.dot').forEach(function(dt){ dt.onclick=function(){ el('sbDots').querySelectorAll('.dot').forEach(function(z){z.classList.remove('sel');}); dt.classList.add('sel'); show(+dt.dataset.y); }; });
+  show(2026);
+  // running chart
+  var cum=[],cb=[],ch=0,cu=0,i=0; calls.forEach(function(x){ i++; if(x.hit) ch++; if(x.r>0) cu++; if(i>=8){ cum.push([x.y,ch/i]); cb.push([x.y,cu/i]); } });
+  el('sbChart').innerHTML=lineChart({x0:1974,x1:2025,y0:0.3,y1:1,series:[{pts:[[1974,0.5],[2025,0.5]],c:'#5aa9ff',w:1.5,dash:'4 3'},{pts:cb,c:'#ffffff',w:2},{pts:cum,c:'#ffb703',w:2.5,end:pc(ch/i,0)}],yt:[[0.4,'40%'],[0.5,'50%'],[0.6,'60%'],[0.7,'70%'],[0.8,'80%'],[0.9,'90%']],xt:[[1980,'1980'],[1990,'1990'],[2000,'2000'],[2010,'2010'],[2020,'2020']],label:'Running hit rate of the Super Bowl Indicator against always up'});
+  var nm=base>hits/n;
+  el('sbNote').innerHTML='Since 1967 the omen is right '+pc(hits/n,0)+' of the time. Simply saying "up" every year would be right '+pc(base,0)+'. Since 2000 it is right '+h2k+' times in '+y2k.length+' ('+pc(h2k/y2k.length,0)+')'+(h2k/y2k.length<0.5?', worse than a coin':'')+'.';
+  // decades
+  var rows='<table class="t"><tr><th>Decade</th><th>Omen right</th><th>Always up</th></tr>';
+  [1960,1970,1980,1990,2000,2010,2020].forEach(function(dc){ var q=calls.filter(function(x){return x.y>=dc&&x.y<dc+10;}); if(!q.length) return; var hh=q.filter(function(x){return x.hit;}).length, uu=q.filter(function(x){return x.r>0;}).length; rows+='<tr><td>'+dc+'s</td><td class="'+(hh>uu?'pos':(hh<uu?'neg':''))+'">'+hh+'/'+q.length+'</td><td>'+uu+'/'+q.length+'</td></tr>'; });
+  el('sbDec').innerHTML=rows+'</table>';
+}
+segs('sbSeg',[['str','Strict: AFC means AFC'],['len','Old-NFL rule: Steelers and Colts count as NFC']],'str',function(m){ sbMode=m; renderSb(); });
+renderSb();
+
+/* =================== CALENDAR =================== */
+var calFrom=1950;
+function monthReturns(from){ var out={}; for(var m=1;m<=12;m++) out[m]=[]; for(var y=from;y<=2025;y++) for(var m=1;m<=12;m++){ var prev=m===1?px(y-1,12):px(y,m-1); out[m].push(px(y,m)/prev-1); } return out; }
+function renderMon(){
+  var mr=monthReturns(calFrom), L='JFMAMJJASOND'.split(''), items=[];
+  for(var m=1;m<=12;m++){ var a=mean(mr[m]), u=mean(mr[m].map(function(v){return v>0?1:0;})); items.push({l:L[m-1],v:a*100,s:pc(u,0),c:a>=0?'#ffb703':'#ff5d73'}); }
+  el('monChart').innerHTML=vbars(items,{two:true,fmt:function(v){return (v>=0?'+':'')+v.toFixed(1);},label:'Average monthly change by calendar month, percent, with share of up months below'});
+  var best=items.slice().sort(function(a,b){return b.v-a.v;}), worst=best[best.length-1];
+  var names=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var bi=items.indexOf(best[0]), wi=items.indexOf(worst), upm=items.slice().sort(function(a,b){return parseFloat(b.s)-parseFloat(a.s);})[0];
+  el('monNote').innerHTML='Numbers under the letters = share of up months. Best average month since '+calFrom+': <b>'+names[bi]+'</b> ('+best[0].v.toFixed(1)+'%). Weakest: <b>'+names[wi]+'</b> ('+worst.v.toFixed(2)+'%, basically flat). With '+(2025-calFrom+1)+' years per month and a typical monthly swing of several percent, small gaps are noise.';
+}
+segs('calSeg',[[1950,'Since 1950'],[2000,'Since 2000'],[1872,'All years']],1950,function(v){ calFrom=v; renderMon(); });
+renderMon();
+(function(){
+  var cells={uu:0,ud:0,du:0,dd:0}; ALLY.forEach(function(y){ var j=px(y,1)>px(y-1,12), u=up(y); if(j&&u) cells.uu++; else if(j&&!u) cells.ud++; else if(!j&&u) cells.du++; else cells.dd++; });
+  var n=ALLY.length, hits=cells.uu+cells.dd;
+  var restHits=0; ALLY.forEach(function(y){ var j=px(y,1)>px(y-1,12), r=px(y,12)/px(y,1)-1>0; if(j===r) restHits++; });
+  var restUp=mean(ALLY.map(function(y){return px(y,12)/px(y,1)-1>0?1:0;}));
+  el('kpiJan').innerHTML='<div class="kpi"><div class="v">'+pc(hits/n,0)+'</div><div class="l">full-year hit rate</div></div><div class="kpi"><div class="v">'+pc(UPSHARE,0)+'</div><div class="l">always-up baseline</div></div><div class="kpi"><div class="v">'+pc(restHits/n,0)+'</div><div class="l">hit rate for Feb to Dec only (baseline '+pc(restUp,0)+')</div></div>';
+  el('janTable').innerHTML='<tr><th></th><th>Year up</th><th>Year down</th></tr><tr><td>January up</td><td class="pos">'+cells.uu+'</td><td>'+cells.ud+'</td></tr><tr><td>January down</td><td>'+cells.du+'</td><td class="pos">'+cells.dd+'</td></tr>';
+  var pu=cells.uu/(cells.uu+cells.ud), pd=cells.du/(cells.du+cells.dd);
+  el('janNote').innerHTML='After an up January the year ended up '+pc(pu,0)+' of the time; after a down January, '+pc(pd,0)+'. That gap is real but small, and it is partly built in: January is itself part of the year it predicts. For the other eleven months the hit rate is '+pc(restHits/n,0)+' against a baseline of '+pc(restUp,0)+'.';
+})();
+(function(){
+  var rows=[]; ALLY.forEach(function(y){ rows.push({y:y,w:px(y+1,4)/px(y,11)-1,s:px(y,10)/px(y,5)-1}); });
+  function sub(from){ var q=rows.filter(function(r){return r.y>=from;}); return {n:q.length,w:mean(q.map(function(r){return r.w;})),s:mean(q.map(function(r){return r.s;})),beat:q.filter(function(r){return r.w>r.s;}).length}; }
+  var a=sub(1872), b=sub(1950), c=sub(2000);
+  el('kpiMay').innerHTML='<div class="kpi"><div class="v">'+a.beat+'/'+a.n+'</div><div class="l">years winter beat summer, 1872 on</div></div><div class="kpi"><div class="v">'+b.beat+'/'+b.n+'</div><div class="l">since 1950</div></div><div class="kpi"><div class="v">'+c.beat+'/'+c.n+'</div><div class="l">since 2000</div></div>';
+  var items=[]; for(var dc=1870;dc<=2020;dc+=10){ var q=rows.filter(function(r){return r.y>=dc&&r.y<dc+10;}); if(!q.length) continue; items.push({dc:dc,w:mean(q.map(function(r){return r.w;})),s:mean(q.map(function(r){return r.s;}))}); }
+  var W=360,H=200,Lm=8,Rm=8,T=18,B=26, mx=Math.max.apply(null,items.map(function(i){return Math.max(i.w,i.s);}))*100*1.15, mn=Math.min(0,Math.min.apply(null,items.map(function(i){return Math.min(i.w,i.s);}))*100*1.2);
+  function Y(v){ return T+(H-T-B)*(mx-v)/(mx-mn); }
+  var bw=(W-Lm-Rm)/items.length, s='<line x1="'+Lm+'" x2="'+(W-Rm)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#5f78b8" stroke-width="1.5"/>';
+  items.forEach(function(it,i){ var x=Lm+i*bw; [['w','#5aa9ff',0],['s','#ffb703',1]].forEach(function(k){ var v=it[k[0]]*100, y0=Y(0), y1=Y(v), w=bw*0.34, xx=x+bw*0.14+k[2]*(w+2); s+='<rect x="'+xx+'" y="'+Math.min(y0,y1)+'" width="'+w+'" height="'+Math.max(1.5,Math.abs(y1-y0))+'" rx="2" fill="'+k[1]+'"/>'; });
+    s+='<text x="'+(x+bw/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="8.5" fill="#9fb0d6">'+String(it.dc).slice(2)+'s</text>'; });
+  s+='<text x="'+Lm+'" y="11" font-size="9" fill="#9fb0d6">average half-year change (%), by decade</text>';
+  el('mayChart').innerHTML=svg(W,H,s,'Average winter and summer half-year change by decade');
+  var wr=items.filter(function(i){return i.w>i.s;}).length;
+  el('mayNote').innerHTML='Averages favor winter: '+spc(b.w)+' against '+spc(b.s)+' since 1950. But winter beat summer in only '+pc(b.beat/b.n,0)+' of those years ('+pc(c.beat/c.n,0)+' since 2000), and the winter half won in '+wr+' of '+items.length+' decades. A few big winters carry the average.';
+})();
+
+/* =================== CYCLES & DIGITS =================== */
+var cycFrom=1872, digFrom=1872;
+function permBest(vals,groups,k,seed){ var r=rng(seed), obs=0, means=[]; var gs={}; groups.forEach(function(g,i){ (gs[g]=gs[g]||[]).push(i); });
+  var keys=Object.keys(gs); function best(v){ var m=-1e9; keys.forEach(function(kk){ var a=0; gs[kk].forEach(function(i){a+=v[i];}); a/=gs[kk].length; if(a>m) m=a; }); return m; }
+  obs=best(vals); var cnt=0, v=vals.slice(); for(var t=0;t<5000;t++){ for(var i=v.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var tmp=v[i]; v[i]=v[j]; v[j]=tmp; } if(best(v)>=obs) cnt++; } return cnt/5000; }
+function renderCyc(){
+  var ys=ALLY.filter(function(y){return y>=cycFrom;}), items=[], names=['Post-election','Midterm','Pre-election','Election'];
+  var base=mean(ys.map(function(y){return up(y)?1:0;}));
+  for(var t=1;t<=4;t++){ var q=ys.filter(function(y){return termYear(y)===t;}); var a=mean(q.map(function(y){return R[y];})), u=q.filter(up).length; items.push({l:'Y'+t,v:a*100,s:u+'/'+q.length+' up',c:t===3?'#ffb703':'#5aa9ff',n:q.length,u:u,a:a}); }
+  el('cycChart').innerHTML=vbars(items,{two:true,fmt:function(v){return (v>=0?'+':'')+v.toFixed(1)+'%';},label:'Average S&P 500 return by year of the presidential term'});
+  var p=permBest(ys.map(function(y){return R[y];}),ys.map(termYear),4,29);
+  var y3=items[2], y2=items[1];
+  el('kpiCyc').innerHTML='<div class="kpi"><div class="v">'+pc(y3.u/y3.n,0)+'</div><div class="l">pre-election years up ('+y3.u+' of '+y3.n+')</div></div><div class="kpi"><div class="v">'+pc(y2.u/y2.n,0)+'</div><div class="l">midterm years up ('+y2.u+' of '+y2.n+')</div></div><div class="kpi"><div class="v">'+pc(base,0)+'</div><div class="l">all years up, same sample</div></div>';
+  el('cycNote').innerHTML='Weakest: the midterm year (Y2), best: the pre-election year (Y3). Shuffle test: if returns were assigned to term years at random, the best of the four would look this good <b>'+pc(p,0)+'</b> of the time'+(cycFrom>=1950?'. Notice what happened when we narrowed to 1950 on: the pattern got stronger. Slicing a sample after seeing it always does that.':'. Switch to "Since 1950" and watch it get stronger. That is the trap.');
+}
+segs('cycSeg',[[1872,'All years, 1872+'],[1950,'Since 1950']],1872,function(v){ cycFrom=v; renderCyc(); });
+renderCyc();
+function renderDig(){
+  var ys=ALLY.filter(function(y){return y>=digFrom;}), items=[];
+  for(var d=0;d<10;d++){ var q=ys.filter(function(y){return y%10===d;}); var a=mean(q.map(function(y){return R[y];})), u=q.filter(up).length; items.push({l:'..'+d,v:a*100,s:u+'/'+q.length,c:d===5?'#ffb703':'#5aa9ff',a:a,u:u,n:q.length}); }
+  el('digChart').innerHTML=vbars(items,{two:true,fmt:function(v){return (v>=0?'+':'')+v.toFixed(0);},label:'Average S&P 500 return by last digit of the year, percent, with up years below'});
+  var best=items.slice().sort(function(a,b){return b.a-a.a;})[0], worst=items.slice().sort(function(a,b){return a.a-b.a;})[0];
+  var p=permBest(ys.map(function(y){return R[y];}),ys.map(function(y){return y%10;}),10,27);
+  el('digNote').innerHTML='Best: years ending in <b>'+best.l.slice(2)+'</b> ('+spc(best.a,0)+' on average, up '+best.u+' of '+best.n+'). Worst: years ending in <b>'+worst.l.slice(2)+'</b> ('+spc(worst.a,0)+'). Shuffle test: the best of ten random digits would average '+spc(best.a,0)+' or more only '+pc(p,1)+' of the time. '+(p<0.05?'This one survives the "best of ten" test, which is rare. But it is only '+best.n+' years, driven by a few big ones, and it fades if you look only at the modern era.':'This one does not survive: with '+best.n+' years per digit, a lucky digit like this is normal. Compare with "All years": the 5 only shines when the 1800s and early 1900s are included.');
+}
+segs('digSeg',[[1872,'All years, 1872+'],[1950,'Since 1950']],1872,function(v){ digFrom=v; renderDig(); });
+renderDig();
+
+/* =================== RECESSIONS =================== */
+(function(){
+  function t(y,m){ return y+(m-1)/12; }
+  var pts=[]; for(var y=1945;y<=2026;y++) for(var m=1;m<=12;m++){ if(y===2026&&m>11) break; pts.push([t(y,m),px(y,m)]); }
+  var bands=REC.map(function(r){ return [t(r[0],r[1]),t(r[2],r[3])]; });
+  el('recChart').innerHTML=lineChart({x0:1945,x1:2027,y0:10,y1:10000,log:true,bands:bands,series:[{pts:pts,c:'#ffb703',w:1.8}],yt:[[10,'10'],[100,'100'],[1000,'1,000'],[10000,'10k']],xt:[[1950,'1950'],[1970,'1970'],[1990,'1990'],[2010,'2010']],label:'S&P 500, log scale, with NBER recessions shaded'});
+  var recY={}; REC.forEach(function(r){ for(var y=r[0];y<=r[2];y++) recY[y]=1; });
+  var ys=ALLY.filter(function(y){return y>=1946;}), down=ys.filter(function(y){return R[y]<0;}), hit=down.filter(function(y){return recY[y];}), fa=down.length-hit.length;
+  var rYears=ys.filter(function(y){return recY[y];}), rDown=rYears.filter(function(y){return R[y]<0;});
+  var pre=REC.filter(function(r){ return px(r[0],r[1])/px(r[0]-1,r[1])-1<0; }).length;
+  el('kpiRec').innerHTML='<div class="kpi"><div class="v">'+down.length+'</div><div class="l">down years for the S&amp;P since 1946</div></div><div class="kpi"><div class="v">'+hit.length+'</div><div class="l">of them in a recession year</div></div><div class="kpi"><div class="v">'+fa+'</div><div class="l">false alarms</div></div><div class="kpi"><div class="v">'+pre+'/'+REC.length+'</div><div class="l">recessions preceded by a falling market</div></div>';
+  el('recNote').innerHTML='Out of '+down.length+' down years, '+hit.length+' touched a recession ('+pc(hit.length/down.length,0)+'). Of the '+rYears.length+' recession years, the market fell in only '+rDown.length+' ('+pc(rDown.length/rYears.length,0)+'). An old line attributed to economist Paul Samuelson says the market has "predicted nine of the last five recessions". Our count agrees with the joke: about half the signals are false.';
+  var h='<tr><th>Recession</th><th>Months</th><th>S&amp;P, 12m before</th><th>During</th></tr>';
+  REC.forEach(function(r){ var months=(r[2]-r[0])*12+(r[3]-r[1]), before=px(r[0],r[1])/px(r[0]-1,r[1])-1, during=px(r[2],r[3])/px(r[0],r[1])-1; var nm=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][r[1]-1]+' '+r[0];
+    h+='<tr><td>'+nm+'</td><td>'+months+'</td><td class="'+cls(before)+'">'+spc(before,0)+'</td><td class="'+cls(during)+'">'+spc(during,0)+'</td></tr>'; });
+  el('recTable').innerHTML=h;
+})();
+
+/* =================== BIG MAC =================== */
+(function(){
+  var b0=BM[0], base={bm:b0[2],cpi:cpi(b0[0],b0[1]),sp:px(b0[0],b0[1])};
+  var bm=[],cp=[],sp=[];
+  BM.forEach(function(r){ var x=r[0]+(r[1]-1)/12; bm.push([x,r[2]/base.bm*100]); cp.push([x,cpi(r[0],r[1])/base.cpi*100]); sp.push([x,px(r[0],r[1])/base.sp*100]); });
+  var l=BM[BM.length-1], lb=bm[bm.length-1][1], lc=cp[cp.length-1][1], ls=sp[sp.length-1][1];
+  var bpsA=base.sp/base.bm, bpsB=px(l[0],l[1])/l[2];
+  el('kpiBm').innerHTML='<div class="kpi"><div class="v">$'+b0[2].toFixed(2)+' to $'+l[2].toFixed(2)+'</div><div class="l">US Big Mac, '+b0[0]+' to '+l[0]+' ('+spc(lb/100-1,0)+')</div></div><div class="kpi"><div class="v">'+spc(lc/100-1,0)+'</div><div class="l">consumer prices, same span</div></div><div class="kpi"><div class="v">'+spc(ls/100-1,0)+'</div><div class="l">S&amp;P 500, same span</div></div>';
+  el('bmChart').innerHTML=lineChart({x0:2000,x1:2027,y0:50,y1:Math.ceil(Math.max(lb,lc,ls)/100)*100+50,series:[{pts:sp,c:'#3ddc84',w:2,end:Math.round(ls)+''},{pts:bm,c:'#ffb703',w:2.5,end:Math.round(lb)+''},{pts:cp,c:'#5aa9ff',w:2,end:Math.round(lc)+''}],yt:[[100,'100'],[200,'200'],[300,'300'],[400,'400']],xt:[[2000,'2000'],[2005,'2005'],[2010,'2010'],[2015,'2015'],[2020,'2020'],[2025,'2025']],label:'Big Mac price, CPI and S&P 500, indexed to 100 in April 2000'});
+  el('bmNote').innerHTML='The Big Mac rose '+spc(lb/100-1,0)+' while consumer prices overall rose '+spc(lc/100-1,0)+'. Our ratio: the burger became about <b>'+(lb/lc).toFixed(2)+'x</b> pricier relative to the average basket. Measured in burgers, one S&amp;P 500 point bought '+bpsA.toFixed(0)+' Big Macs in '+b0[0]+' and buys '+bpsB.toFixed(0)+' in '+l[0]+'. Stocks still beat the burger, by a lot.';
+})();
+
+/* =================== OMEN LAB =================== */
+var TEAMS=(function(){ var c={}; SBY.forEach(function(y){ var t=SBW[y]; (c[t]=c[t]||[]).push(y); }); return c; })();
+var LAB={fam:'digit'};
+function labFamilies(){ return [['digit','Last digit of the year'],['term','Term year'],['team','Super Bowl winner'],['conf','Winner conference'],['dec','Decade']]; }
+function labValues(f){
+  if(f==='digit') return [0,1,2,3,4,5,6,7,8,9].map(function(d){return [d,'Years ending in '+d];});
+  if(f==='term') return [[1,'Year 1: post-election'],[2,'Year 2: midterm'],[3,'Year 3: pre-election'],[4,'Year 4: election']];
+  if(f==='team') return Object.keys(TEAMS).sort(function(a,b){return TEAMS[b].length-TEAMS[a].length||(a<b?-1:1);}).map(function(t){return [t,t+' ('+TEAMS[t].length+' wins)'];});
+  if(f==='conf') return [['NFC','NFC team won (strict)'],['AFC','AFC team won (strict)']];
+  var o=[]; for(var d=1870;d<=2020;d+=10) o.push([d,d+'s']); return o;
+}
+function labYears(f,v){
+  if(f==='digit') return ALLY.filter(function(y){return y%10===+v;});
+  if(f==='term') return ALLY.filter(function(y){return termYear(y)===+v;});
+  if(f==='team') return TEAMS[v].filter(function(y){return y<=2025;});
+  if(f==='conf') return SBY.filter(function(y){return sbConf(y,SBW[y],false)===v;});
+  return ALLY.filter(function(y){return y>=+v&&y<+v+10;});
+}
+function renderLab(f,v){
+  var ys=labYears(f,v), pool=(f==='team'||f==='conf')?SBY:ALLY;
+  var a=mean(ys.map(function(y){return R[y];})), u=ys.filter(up).length, am=mean(pool.map(function(y){return R[y];})), bu=mean(pool.map(function(y){return up(y)?1:0;}));
+  var p=binTail(ys.length,u,bu);
+  el('kpiLab').innerHTML='<div class="kpi"><div class="v">'+ys.length+'</div><div class="l">years in this slice</div></div><div class="kpi"><div class="v '+cls(a)+'">'+spc(a,1)+'</div><div class="l">average return (all years: '+spc(am,1)+')</div></div><div class="kpi"><div class="v">'+u+'/'+ys.length+'</div><div class="l">up years (baseline '+pc(bu,0)+')</div></div>';
+  var small=ys.length<8;
+  el('labRes').innerHTML='<b>'+ys.length+' years</b>: '+ys.slice(0,40).join(', ')+'.<br>Chance a random set of '+ys.length+' years has at least '+u+' up years: <b>'+oddsTxt(p)+'</b>.'+(small?' With so few years this is a story, not a signal.':'');
+}
+function fillLab(f,keepVal){
+  var vs=labValues(f), sel=el('labVal'); sel.innerHTML=''; vs.forEach(function(x){ var o=document.createElement('option'); o.value=x[0]; o.textContent=x[1]; sel.appendChild(o); });
+  if(keepVal!=null) sel.value=keepVal; renderLab(f,sel.value);
+}
+segs('labFam',labFamilies(),'digit',function(f){ LAB.fam=f; fillLab(f); });
+el('labVal').onchange=function(){ renderLab(LAB.fam,el('labVal').value); };
+el('labRand').onclick=function(){
+  var fams=labFamilies(), f=fams[Math.floor(Math.random()*fams.length)][0], vs=labValues(f), v=vs[Math.floor(Math.random()*vs.length)][0];
+  LAB.fam=f; segs('labFam',fams,f,function(ff){ LAB.fam=ff; fillLab(ff); }); fillLab(f,v);
+};
+fillLab('digit',5);
+(function(){
+  var items=[], tn=Object.keys(TEAMS).filter(function(t){return TEAMS[t].filter(function(y){return y<=2025;}).length>=3;});
+  tn.forEach(function(t){ var q=TEAMS[t].filter(function(y){return y<=2025;}); items.push({l:t.length>8?t.slice(0,7)+'.':t,v:mean(q.map(function(y){return R[y];}))*100,n:q.length,u:q.filter(up).length}); });
+  items.sort(function(a,b){return b.v-a.v;}); items.forEach(function(i){ i.s=i.n+' wins'; i.c=i.v>=10?'#3ddc84':(i.v>=0?'#5aa9ff':'#ff5d73'); });
+  var vb=vbars(items,{two:true,h:210,fmt:function(v){return (v>=0?'+':'')+v.toFixed(0);},ref:mean(SBY.map(function(y){return R[y];}))*100,refLabel:'all years',label:'Average S&P 500 return in the years each team won the Super Bowl'});
+  el('teamChart').innerHTML=vb;
+  var slices=0, shiny=0;
+  [0,1,2,3,4,5,6,7,8,9].forEach(function(d){ var q=labYears('digit',d); slices++; if(q.length>=5&&q.filter(up).length/q.length>=0.8) shiny++; });
+  [1,2,3,4].forEach(function(t){ var q=labYears('term',t); slices++; if(q.filter(up).length/q.length>=0.8) shiny++; });
+  Object.keys(TEAMS).forEach(function(t){ var q=labYears('team',t); if(q.length>=5){ slices++; if(q.filter(up).length/q.length>=0.8) shiny++; } });
+  for(var d=1870;d<=2020;d+=10){ slices++; var q=labYears('dec',d); if(q.filter(up).length/q.length>=0.8) shiny++; }
+  var top=items[0], bot=items[items.length-1];
+  el('labNote').innerHTML='Best: <b>'+top.l+'</b> ('+spc(top.v/100,0)+' on average), worst: <b>'+bot.l+'</b> ('+spc(bot.v/100,0)+'). We tried '+slices+' ways of slicing the same years (digits, term years, teams with 5+ wins, decades). <b>'+shiny+'</b> of them show 80% or more up years. If you test enough rules, some will always look like genius.';
+})();
+</script>
+</body>
+</html>
